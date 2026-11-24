@@ -151,6 +151,7 @@ export const I18N = {
     "ftr.contacts": "Contatti",
     "ftr.collections": "Collezioni",
     "ftr.top": "Torna su ↑",
+    "ftr.rights": "Tutti i diritti riservati",
 
     "line.Donna": "Donna",
     "line.Uomo": "Uomo",
@@ -378,6 +379,7 @@ export const I18N = {
     "ftr.contacts": "Contact",
     "ftr.collections": "Collections",
     "ftr.top": "Back to top ↑",
+    "ftr.rights": "All rights reserved",
 
     "line.Donna": "Women",
     "line.Uomo": "Men",
