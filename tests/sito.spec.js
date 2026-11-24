@@ -316,11 +316,11 @@ test.describe("Ricerca (lente)", () => {
 
 // -------------------------------------------------------------------------------------------
 test.describe("Rivenditori", () => {
-  test("mostra 30 negozi in 5 regioni, ognuno con mappa e telefono validi", async ({ page }) => {
+  test("mostra 31 negozi in 5 regioni, ognuno con mappa e telefono validi", async ({ page }) => {
     await openHome(page);
-    await expect(page.locator("[data-count]")).toHaveText("30");
+    await expect(page.locator("[data-count]")).toHaveText("31");
     await expect(page.locator(".region")).toHaveCount(5);
-    await expect(page.locator(".store")).toHaveCount(30);
+    await expect(page.locator(".store")).toHaveCount(31);
     const maps = await page.locator(".store").evaluateAll((lis) => lis.filter((li) => !li.querySelector('a[href^="https://www.google.com/maps/"]')).map((li) => li.id));
     expect(maps).toEqual([]);
   });
@@ -408,7 +408,7 @@ test.describe("Lingua", () => {
     await chooseEnglish(page, testInfo);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("#hero-t span")).toHaveText("Urban fashion mountain boots");
-    await expect(page.locator("#dealers-t")).toHaveText("A network of 30 stores");
+    await expect(page.locator("#dealers-t")).toHaveText("A network of 31 stores");
     await expect(page.locator(".region__n").first()).toContainText("stores");
     await expect(page.locator("a.wa")).toHaveAttribute("aria-label", "Message us on WhatsApp");
     expect(await page.title()).toContain("Urban fashion");
