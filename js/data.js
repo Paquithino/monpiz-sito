@@ -88,7 +88,7 @@ export const RIVENDITORI = [
         "indirizzo": "Via Pradalago, 2, 38086 Madonna di Campiglio TN",
         "citta": "Madonna di Campiglio",
         "telefono": "0465 441339",
-        "shop": "https://www.lorenzetti.com/it-IT/products/search?searchKey=mon%2Bpiz%2B",
+        "shop": "https://www.lorenzetti.com/it-IT/products/search?searchKey=monpiz",
         "mappa": "https://www.google.com/maps/search/?api=1&query=Lorenzetti%20Luxury%20Via%20Pradalago%2C%202%2C%2038086%20Madonna%20di%20Campiglio%20TN"
       },
       {
@@ -115,7 +115,7 @@ export const RIVENDITORI = [
         "indirizzo": "Strada Micurà de Rü, 48, 39036 San Cassiano BZ",
         "citta": "San Cassiano",
         "telefono": "0471 849554",
-        "shop": "https://shop-lagazoi.it/search?q=mon+piz+",
+        "shop": "https://shop-lagazoi.it/search?q=monpiz",
         "mappa": "https://www.google.com/maps/search/?api=1&query=Boteghes%20Lagazoi%20Strada%20Micur%C3%A0%20de%20R%C3%BC%2C%2048%2C%2039036%20San%20Cassiano%20BZ"
       },
       {
