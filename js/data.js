@@ -363,12 +363,21 @@ export const MODELLI = [
 
 export const CONTATTI = { email: "monpiz@monpiz.it", telefono: "+39 376 066 9500", whatsapp: "393760669500", instagram: "https://www.instagram.com/monpiz_official/", lookbook: "https://lookbook.monpiz.it/" };
 
-/* Guida alle taglie: lunghezza del piede (cm) per ogni taglia italiana,
-   dalla tabella "Taglie & misure" (regolo del cartellino). */
-export const TAGLIE = [
-  { it: 35, cm: 22.3 }, { it: 36, cm: 23.0 }, { it: 37, cm: 23.7 }, { it: 38, cm: 24.4 },
-  { it: 39, cm: 25.0 }, { it: 40, cm: 25.7 }, { it: 41, cm: 26.4 }, { it: 42, cm: 27.1 },
-  { it: 43, cm: 27.8 }, { it: 44, cm: 28.5 }, { it: 45, cm: 29.1 }, { it: 46, cm: 29.8 },
-  { it: 47, cm: 30.5 },
-];
-export const MARGINE_CM = 0.5; // da aggiungere alla misura del piede
+/* Guida alle taglie: per ogni taglia, la lunghezza del piede (cm, misurata a casa tracciando il
+   contorno su un foglio) da "da" ad "a". Due tabelle, perché i riscontri reali di donne e uomini
+   non stanno su una tabella unica:
+   - DONNA (36–41): tarata sui clienti → piede 25,3 cm porta il 38 · piede 26,0 cm porta il 40.
+   - UOMO (40–46): dal regolo del cartellino "Taglie & misure" (misura + 0,5 cm, taglia superiore),
+     confermata da un cliente → piede 26,5 cm porta il 42.
+   Per migliorarle: annotare altre coppie "cm del piede → numero che porta" e spostare i valori. */
+export const TAGLIE = {
+  donna: [
+    { it: 36, da: 23.4, a: 23.9 }, { it: 37, da: 24.0, a: 24.6 }, { it: 38, da: 24.7, a: 25.3 },
+    { it: 39, da: 25.4, a: 25.9 }, { it: 40, da: 26.0, a: 26.6 }, { it: 41, da: 26.7, a: 27.3 },
+  ],
+  uomo: [
+    { it: 40, da: 24.6, a: 25.2 }, { it: 41, da: 25.3, a: 25.9 }, { it: 42, da: 26.0, a: 26.6 },
+    { it: 43, da: 26.7, a: 27.3 }, { it: 44, da: 27.4, a: 28.0 }, { it: 45, da: 28.1, a: 28.6 },
+    { it: 46, da: 28.7, a: 29.3 },
+  ],
+};

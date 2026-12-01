@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guida alle taglie MonPiz · Come scegliere il numero</title>
-  <meta name="description" content="Come misurare il piede e scegliere la taglia giusta delle pedule MonPiz: tabella delle taglie dalla 35 alla 47 e calcolo automatico.">
+  <meta name="description" content="Come misurare il piede e scegliere la taglia giusta delle pedule MonPiz: tabelle donna (36–41) e uomo (40–46) e calcolo automatico.">
   <meta name="theme-color" content="#24291F">
 
   <!-- ===== Google e condivisione sui social ===== -->
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="MonPiz">
   <meta property="og:url" content="https://www.monpiz.it/guida-taglie/">
   <meta property="og:title" content="Guida alle taglie MonPiz · Come scegliere il numero">
-  <meta property="og:description" content="Come misurare il piede e scegliere la taglia giusta delle pedule MonPiz: tabella delle taglie dalla 35 alla 47 e calcolo automatico.">
+  <meta property="og:description" content="Come misurare il piede e scegliere la taglia giusta delle pedule MonPiz: tabelle donna (36–41) e uomo (40–46) e calcolo automatico.">
   <meta property="og:image" content="https://www.monpiz.it/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -173,7 +173,7 @@
       <nav class="crumbs" aria-label="Sei qui" data-i18n-attr="aria-label:crumb.label"><a href="/">MonPiz</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="page.sizes.h1">Guida alle taglie</span></nav>
       <p class="eyebrow" data-i18n="page.sizes.eyebrow">Taglie</p>
       <h1 class="h2 h2--big page-head__title" id="page-t" data-i18n="page.sizes.h1">Guida alle taglie</h1>
-      <p class="lead page-head__lead" data-i18n="page.sizes.lead">Misura il piede in un minuto e trova il tuo numero: tabella delle taglie dalla 35 alla 47 e calcolo automatico.</p>
+      <p class="lead page-head__lead" data-i18n="page.sizes.lead">Misura il piede in un minuto e trova il tuo numero: tabelle donna (36–41) e uomo (40–46) e calcolo automatico.</p>
     </header>
     <!-- ===== GUIDA ALLE TAGLIE: passaggi, calcolo e tabella ===== -->
     <section class="help help--page" aria-labelledby="help-t">
@@ -183,12 +183,17 @@
       </div>
       <div class="sizes wrap" id="taglie" aria-labelledby="taglie-t">
         <h3 class="sizes__title" id="taglie-t" data-i18n="sizes.title">Guida alle taglie</h3>
+        <p class="sizes__fit" data-i18n-html="sizes.fit"><strong>Le pedule MonPiz vestono regolari</strong>, in linea con le taglie abituali di scarpa: scegli il numero che porti di solito. Il calcolo qui sotto serve solo se non lo conosci.</p>
         <ol class="sizes__steps">
-          <li data-i18n="sizes.step1">Appoggia il piede su un foglio bianco e traccia il contorno con una penna.</li>
-          <li data-i18n="sizes.step2">Misura dal tallone alla punta del dito più lungo e aggiungi 0,5 cm.</li>
-          <li data-i18n="sizes.step3">Scegli la taglia nella tabella: se sei a metà tra due misure, prendi quella più grande.</li>
+          <li data-i18n="sizes.step1">Appoggia il piede su un foglio bianco e traccia il contorno con una penna tenuta dritta.</li>
+          <li data-i18n="sizes.step2">Misura dal tallone alla punta del dito più lungo.</li>
+          <li data-i18n="sizes.step3">Scegli Donna o Uomo e scrivi la misura: ti indichiamo il numero più vicino.</li>
         </ol>
         <form class="sizes__calc" data-sizes-form novalidate>
+          <div class="sizes__tabs" role="group" aria-label="Linea" data-i18n-attr="aria-label:sizes.lines">
+            <button type="button" data-sizes-line="donna" aria-pressed="true" data-i18n="sizes.women">Donna</button>
+            <button type="button" data-sizes-line="uomo" aria-pressed="false" data-i18n="sizes.men">Uomo</button>
+          </div>
           <label for="piede-cm" data-i18n="sizes.label">Lunghezza del piede (cm)</label>
           <div class="sizes__row">
             <input id="piede-cm" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="es. 25,5" data-i18n-attr="placeholder:sizes.placeholder">
@@ -198,7 +203,7 @@
         </form>
         <p class="sizes__legend" aria-hidden="true" data-i18n="sizes.legend">Taglia · lunghezza del piede in cm</p>
         <ul class="sizes__grid" data-sizes-grid aria-label="Tabella taglie" data-i18n-attr="aria-label:sizes.table"></ul>
-        <p class="sizes__note" data-i18n="sizes.note">Le misure sono indicative.</p>
+        <p class="sizes__note" data-i18n="sizes.note">Tabelle diverse per donna (36–41) e uomo (40–46), tarate sui riscontri dei clienti.</p>
         <div class="sizes__contact">
           <p data-i18n="help.p">Scrivici: ti aiutiamo a scegliere il modello giusto e il negozio più vicino.</p>
           <div class="help__actions">

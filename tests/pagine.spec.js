@@ -122,10 +122,10 @@ test.describe("Pagine Shop online, Guida taglie e Lookbook", () => {
 
   test("Guida taglie calcola la taglia", async ({ page }) => {
     await openPage(page, "/guida-taglie/");
-    await expect(page.locator(".sizes__cell")).toHaveCount(13);
+    await expect(page.locator(".sizes__cell")).toHaveCount(6);
     await page.locator("#piede-cm").fill("25,3");
-    await page.locator("[data-sizes-form] button").click();
-    await expect(page.locator(".sizes__cell.is-match")).toHaveAttribute("data-size", "41");
+    await page.locator("[data-sizes-form] button[type=submit]").click();
+    await expect(page.locator(".sizes__cell.is-match")).toHaveAttribute("data-size", "38");
   });
 
   test("Lookbook porta al catalogo, alle collezioni e a ogni modello", async ({ page }) => {

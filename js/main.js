@@ -3,7 +3,7 @@
    mappa e rivenditori, shop online, comparsa delle sezioni.
    I testi stanno in i18n.js (italiano e inglese). */
 
-import { RIVENDITORI, MAPPA, MODELLI, CONTATTI, TAGLIE, MARGINE_CM } from "./data.js";
+import { RIVENDITORI, MAPPA, MODELLI, CONTATTI, TAGLIE } from "./data.js";
 import { applyLang, initialLang, getLang, t } from "./i18n.js";
 import { initConsent } from "./consent.js";
 import { initTracking } from "./track.js";
@@ -146,39 +146,60 @@ function initLang() {
 }
 
 /* ---------- guida alle taglie ---------- */
-let sizeChoice = null; // ultima taglia consigliata
-let sizeMsg = "";       // ultimo messaggio mostrato (chiave di traduzione), per cambiare lingua
+let sizeLine = "donna";  // scheda scelta: donna o uomo
+let sizeFoot = null;     // ultima misura scritta (cm), per ricalcolare cambiando scheda
+let sizeChoice = null;   // ultima taglia consigliata
+let sizeMsg = "";        // ultimo messaggio mostrato (chiave di traduzione), per cambiare lingua
 const cmText = (n) => n.toLocaleString(getLang() === "en" ? "en-GB" : "it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const rangeText = (tg) => `${cmText(tg.da)}–${cmText(tg.a)}`;
+const lineSizes = (line = sizeLine) => TAGLIE[line];
 
 function renderSizes() {
   const grid = $("[data-sizes-grid]");
   if (!grid) return;
-  grid.innerHTML = TAGLIE.map((tg) =>
+  const list = lineSizes();
+  grid.style.setProperty("--cols-narrow", Math.ceil(list.length / 2));
+  grid.innerHTML = list.map((tg) =>
     `<li class="sizes__cell${tg.it === sizeChoice ? " is-match" : ""}" data-size="${tg.it}">` +
     `<span class="sizes__it"><span class="sr-only">${esc(t("sizes.size"))} </span>${tg.it}</span>` +
-    `<span class="sizes__cm">${cmText(tg.cm)}<span class="sr-only"> cm</span></span></li>`).join("");
+    `<span class="sizes__cm">${rangeText(tg)}<span class="sr-only"> cm</span></span></li>`).join("");
+  $$("[data-sizes-line]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sizesLine === sizeLine)));
   const out = $("[data-sizes-out]");
-  if (out) out.innerHTML = sizeMsg === "sizes.result" ? t(sizeMsg, { n: sizeChoice }) : sizeMsg ? esc(t(sizeMsg)) : "";
+  if (out) out.innerHTML = sizeMsg === "sizes.result" ? t(sizeMsg, { n: sizeChoice }) + ` <span class="sizes__hint">${esc(t("sizes.hint"))}</span>` : sizeMsg ? esc(t(sizeMsg, { min: lineSizes()[0].it, max: lineSizes().at(-1).it })) : "";
 }
 
-/* misura del piede + margine → prima taglia che la contiene */
-function sizeFor(footCm) {
-  const need = footCm + MARGINE_CM;
-  return TAGLIE.find((tg) => tg.cm >= need - 0.05) ?? null;
+/* misura del piede (arrotondata al millimetro) → taglia del cui intervallo fa parte */
+function sizeFor(footCm, line = sizeLine) {
+  const f = Math.round(footCm * 10) / 10;
+  const list = lineSizes(line);
+  if (f < list[0].da - 1e-9) return "small";
+  return list.find((tg) => f <= tg.a + 1e-9) ?? null;
+}
+
+function calcSize() {
+  const v = sizeFoot;
+  const ok = v != null && v >= 15 && v <= 40;
+  const r = ok ? sizeFor(v) : null;
+  const tg = r && r !== "small" ? r : null;
+  sizeChoice = tg ? tg.it : null;
+  sizeMsg = !ok ? "sizes.invalid" : r === "small" ? "sizes.tooSmall" : tg ? "sizes.result" : "sizes.tooBig";
+  renderSizes();
+  if (tg) $(`[data-size="${tg.it}"]`)?.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
 function initSizes() {
   const form = $("[data-sizes-form]");
   if (!form) return;
   const input = $("#piede-cm", form);
+  $$("[data-sizes-line]").forEach((b) => b.addEventListener("click", () => {
+    sizeLine = b.dataset.sizesLine;
+    if (sizeMsg) calcSize(); else renderSizes(); // se c'era già una misura, ricalcola per l'altra linea
+  }));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const v = parseFloat(String(input.value).replace(",", "."));
-    const tg = v >= 15 && v <= 40 ? sizeFor(v) : null;
-    sizeChoice = tg ? tg.it : null;
-    sizeMsg = !(v >= 15 && v <= 40) ? "sizes.invalid" : tg ? "sizes.result" : "sizes.tooBig";
-    renderSizes();
-    if (tg) $(`[data-size="${tg.it}"]`)?.scrollIntoView({ block: "nearest", inline: "center" });
+    sizeFoot = Number.isFinite(v) ? v : null;
+    calcSize();
   });
 }
 

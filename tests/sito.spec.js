@@ -358,23 +358,42 @@ test.describe("Rivenditori", () => {
 
 // -------------------------------------------------------------------------------------------
 test.describe("Guida alle taglie", () => {
-  test("mostra la tabella e consiglia la taglia giusta dalla lunghezza del piede", async ({ page }) => {
+  test("schede Donna e Uomo con tabelle tarate sui clienti", async ({ page }) => {
     await openHome(page);
-    await expect(page.locator(".sizes__cell")).toHaveCount(13);
     const input = page.locator("#piede-cm");
     const out = page.locator("[data-sizes-out]");
-    const go = page.locator("[data-sizes-form] button");
-    await input.fill("25,3"); await go.click();           // 25,3 + 0,5 = 25,8 cm → taglia 41
+    const go = page.locator("[data-sizes-form] button[type=submit]");
+    const match = page.locator(".sizes__cell.is-match");
+    // Donna (scheda iniziale): 36–41, tarata sui clienti
+    await expect(page.locator('[data-sizes-line="donna"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".sizes__cell")).toHaveCount(6);
+    await input.fill("25,3"); await go.click();            // cliente che porta il 38
+    await expect(match).toHaveAttribute("data-size", "38");
+    await expect(out).toContainText("38");
+    await input.fill("26"); await go.click();              // cliente che porta il 40
+    await expect(match).toHaveAttribute("data-size", "40");
+    await input.fill("22"); await go.click();              // sotto la 36
+    await expect(out).toContainText("36");
+    await expect(match).toHaveCount(0);
+    await input.fill("28"); await go.click();              // oltre la 41
     await expect(out).toContainText("41");
-    await expect(page.locator(".sizes__cell.is-match")).toHaveAttribute("data-size", "41");
-    await input.fill("22"); await go.click();              // 22,5 cm → taglia 36
-    await expect(page.locator(".sizes__cell.is-match")).toHaveAttribute("data-size", "36");
-    await input.fill("32"); await go.click();              // oltre la 47
-    await expect(out).toContainText("47");
-    await expect(page.locator(".sizes__cell.is-match")).toHaveCount(0);
+    await expect(match).toHaveCount(0);
+    // Uomo: 40–46, tabella del cartellino
+    await input.fill("26,5"); await go.click();
+    await page.locator('[data-sizes-line="uomo"]').click(); // cambiando scheda ricalcola
+    await expect(page.locator(".sizes__cell")).toHaveCount(7);
+    await expect(match).toHaveAttribute("data-size", "42");  // cliente che porta il 42
+    await input.fill("25,3"); await go.click();
+    await expect(match).toHaveAttribute("data-size", "41");
+    await input.fill("24"); await go.click();                // sotto la 40
+    await expect(out).toContainText("40");
+    await input.fill("30"); await go.click();
+    await expect(out).toContainText("46");
     await input.fill("abc"); await go.click();
     await expect(out).toContainText("25,5");
   });
+
+
 });
 
 // -------------------------------------------------------------------------------------------
