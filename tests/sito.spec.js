@@ -316,11 +316,11 @@ test.describe("Ricerca (lente)", () => {
 
 // -------------------------------------------------------------------------------------------
 test.describe("Rivenditori", () => {
-  test("mostra 31 negozi in 5 regioni, ognuno con mappa e telefono validi", async ({ page }) => {
+  test("mostra 32 negozi in 5 regioni, ognuno con mappa e telefono validi", async ({ page }) => {
     await openHome(page);
-    await expect(page.locator("[data-count]")).toHaveText("31");
+    await expect(page.locator("[data-count]")).toHaveText("32");
     await expect(page.locator(".region")).toHaveCount(5);
-    await expect(page.locator(".store")).toHaveCount(31);
+    await expect(page.locator(".store")).toHaveCount(32);
     const maps = await page.locator(".store").evaluateAll((lis) => lis.filter((li) => !li.querySelector('a[href^="https://www.google.com/maps/"]')).map((li) => li.id));
     expect(maps).toEqual([]);
   });
@@ -401,7 +401,7 @@ test.describe("Shop online", () => {
   test("elenca gli shop e ogni riquadro apre lo shop in una nuova scheda", async ({ page }) => {
     await openHome(page);
     const shops = await page.locator(".shop a").evaluateAll((as) => as.map((a) => ({ href: a.href, target: a.target })));
-    expect(shops.length).toBe(6);
+    expect(shops.length).toBe(7);
     for (const s of shops) {
       expect(s.href).toMatch(/^https:\/\//);
       expect(s.target).toBe("_blank");
@@ -427,7 +427,7 @@ test.describe("Lingua", () => {
     await chooseEnglish(page, testInfo);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("#hero-t span")).toHaveText("Urban fashion mountain boots");
-    await expect(page.locator("#dealers-t")).toHaveText("A network of 31 stores");
+    await expect(page.locator("#dealers-t")).toHaveText("A network of 32 stores");
     await expect(page.locator(".region__n").first()).toContainText("stores");
     await expect(page.locator("a.wa")).toHaveAttribute("aria-label", "Message us on WhatsApp");
     expect(await page.title()).toContain("Urban fashion");
