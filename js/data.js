@@ -396,8 +396,9 @@ export const TAGLIE = {
    - SHOP_ONLINE: gli shop dei rivenditori. "cerca" è l'indirizzo della ricerca MonPiz del loro sito:
      {q} viene sostituito con il nome del modello (es. "monpiz cortina"). Così il link resta valido
      anche quando cambiano colori e stagioni.
-   - CATALOGO_ONLINE: un modello per scheda (foto da studio in img/modelli/<slug>.webp) e gli shop
-     che lo vendono. Lista vuota = solo nei negozi.
+   - CATALOGO_ONLINE: una scheda per ogni materiale di ogni modello, come nel lookbook (foto scontornata in
+     img/catalogo/<slug>.webp), con i colori disponibili e gli shop che vendono quel modello.
+     Lista "shop" vuota = solo nei negozi.
    Per aggiungere o togliere un modello da uno shop basta modificare la lista "shop". */
 export const SHOP_ONLINE = [
   {
@@ -439,9 +440,14 @@ export const SHOP_ONLINE = [
 
 export const CATALOGO_ONLINE = [
   {
-    "slug": "donna-cortina",
-    "nome": "Cortina",
+    "slug": "donna-cortina-pelle-martellata-bianco",
+    "modello": "Cortina",
+    "materiale": "Pelle Martellata",
     "linea": "donna",
+    "colori": [
+      "Nero",
+      "Bianco"
+    ],
     "cerca": "cortina",
     "shop": [
       "stimm",
@@ -450,13 +456,66 @@ export const CATALOGO_ONLINE = [
       "livio",
       "rabanser",
       "lorenzetti"
-    ],
-    "bg": "linear-gradient(to bottom, #dbdada 50%, #d6d9d4 50%)"
+    ]
   },
   {
-    "slug": "donna-falcade",
-    "nome": "Falcade",
+    "slug": "donna-cortina-dakar-testa-di-moro",
+    "modello": "Cortina",
+    "materiale": "Dakar",
     "linea": "donna",
+    "colori": [
+      "Testa di moro",
+      "Verde",
+      "Senape"
+    ],
+    "cerca": "cortina",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-cortina-suede-aneto",
+    "modello": "Cortina",
+    "materiale": "Suede",
+    "linea": "donna",
+    "colori": [
+      "Alabama",
+      "Apache",
+      "Ambrato",
+      "Seminole",
+      "Tabacco",
+      "Pilota",
+      "Rhum",
+      "Saraceno",
+      "Tex",
+      "Aneto",
+      "Ossido",
+      "Carbonio"
+    ],
+    "cerca": "cortina",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-falcade-pelle-martellata-bianco",
+    "modello": "Falcade",
+    "materiale": "Pelle Martellata",
+    "linea": "donna",
+    "colori": [
+      "Nero",
+      "Bianco"
+    ],
     "cerca": "falcade",
     "shop": [
       "stimm",
@@ -465,58 +524,218 @@ export const CATALOGO_ONLINE = [
       "livio",
       "rabanser",
       "lorenzetti"
-    ],
-    "bg": "linear-gradient(to bottom, #efecee 50%, #dcdcd7 50%)"
+    ]
   },
   {
-    "slug": "donna-ortisei",
-    "nome": "Ortisei",
+    "slug": "donna-falcade-dakar-verde",
+    "modello": "Falcade",
+    "materiale": "Dakar",
     "linea": "donna",
+    "colori": [
+      "Testa di moro",
+      "Verde",
+      "Senape"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-falcade-suede-saraceno",
+    "modello": "Falcade",
+    "materiale": "Suede",
+    "linea": "donna",
+    "colori": [
+      "Alabama",
+      "Apache",
+      "Ambrato",
+      "Seminole",
+      "Tabacco",
+      "Pilota",
+      "Rhum",
+      "Saraceno",
+      "Tex",
+      "Aneto",
+      "Ossido",
+      "Carbonio"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-falcade-cavallino-bianco-nera",
+    "modello": "Falcade",
+    "materiale": "Cavallino",
+    "linea": "donna",
+    "colori": [
+      "Bianco Nera",
+      "Bianco Testa di moro"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-falcade-cavallino-moka",
+    "modello": "Falcade",
+    "materiale": "Cavallino",
+    "linea": "donna",
+    "colori": [
+      "Moka",
+      "Nutella"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-lagazuoi-bianco-testa-di-moro",
+    "modello": "Lagazuoi",
+    "materiale": "",
+    "linea": "donna",
+    "colori": [
+      "Camouflage",
+      "Bianco e Nero",
+      "Bianco Testa di moro"
+    ],
+    "cerca": "lagazuoi",
+    "shop": []
+  },
+  {
+    "slug": "donna-ortisei-moka",
+    "modello": "Ortisei",
+    "materiale": "",
+    "linea": "donna",
+    "colori": [
+      "Bianco e Nero",
+      "Moka"
+    ],
     "cerca": "ortisei",
     "shop": [
       "rabanser",
       "lorenzetti"
-    ],
-    "bg": "linear-gradient(to bottom, #e7e5e5 50%, #d7d8d3 50%)"
-  },
-  {
-    "slug": "donna-anfibio-stringato",
-    "nome": "Anfibio stringato",
-    "linea": "donna",
-    "cerca": "anfibio",
-    "shop": [
-      "rabanser"
-    ],
-    "bg": "linear-gradient(to right, #e1e2e3 50%, #fbfdfd 50%)"
-  },
-  {
-    "slug": "donna-lagazuoi",
-    "nome": "Lagazuoi",
-    "linea": "donna",
-    "cerca": "lagazuoi",
-    "shop": [],
-    "bg": "linear-gradient(to right, #f5f3f3 50%, #fcfbfc 50%)"
+    ]
   },
   {
     "slug": "donna-orma",
-    "nome": "Orma",
+    "modello": "Orma",
+    "materiale": "",
     "linea": "donna",
+    "colori": [],
     "cerca": "orma",
-    "shop": [],
-    "bg": "linear-gradient(to right, #c8c5c6 50%, #f1f0f0 50%)"
+    "shop": []
   },
   {
     "slug": "donna-urban",
-    "nome": "Urban",
+    "modello": "Urban",
+    "materiale": "",
     "linea": "donna",
+    "colori": [],
     "cerca": "urban",
-    "shop": [],
-    "bg": "linear-gradient(to right, #f9f9f9 50%, #fbfbfb 50%)"
+    "shop": []
   },
   {
-    "slug": "uomo-falcade",
-    "nome": "Falcade",
+    "slug": "donna-anfibio-stringato",
+    "modello": "Anfibio stringato",
+    "materiale": "",
+    "linea": "donna",
+    "colori": [],
+    "cerca": "anfibio",
+    "shop": [
+      "rabanser"
+    ]
+  },
+  {
+    "slug": "uomo-cortina-pelle-martellata-nero",
+    "modello": "Cortina",
+    "materiale": "Pelle Martellata",
     "linea": "uomo",
+    "colori": [
+      "Nero",
+      "Testa di moro"
+    ],
+    "cerca": "cortina",
+    "shop": [
+      "lagazoi",
+      "rabanser"
+    ]
+  },
+  {
+    "slug": "uomo-cortina-dakar-sneape",
+    "modello": "Cortina",
+    "materiale": "Dakar",
+    "linea": "uomo",
+    "colori": [
+      "Testa di moro",
+      "Verde",
+      "Senape"
+    ],
+    "cerca": "cortina",
+    "shop": [
+      "lagazoi",
+      "rabanser"
+    ]
+  },
+  {
+    "slug": "uomo-cortina-suede-pilota",
+    "modello": "Cortina",
+    "materiale": "Suede",
+    "linea": "uomo",
+    "colori": [
+      "Alabama",
+      "Apache",
+      "Ambrato",
+      "Seminole",
+      "Tabacco",
+      "Pilota",
+      "Rhum",
+      "Saraceno",
+      "Palm",
+      "Tex",
+      "Aneto",
+      "Ossido",
+      "Carbonio"
+    ],
+    "cerca": "cortina",
+    "shop": [
+      "lagazoi",
+      "rabanser"
+    ]
+  },
+  {
+    "slug": "uomo-falcade-pelle-martellata-testa-di-moro",
+    "modello": "Falcade",
+    "materiale": "Pelle Martellata",
+    "linea": "uomo",
+    "colori": [
+      "Nero",
+      "Testa di moro"
+    ],
     "cerca": "falcade",
     "shop": [
       "stimm",
@@ -526,68 +745,159 @@ export const CATALOGO_ONLINE = [
       "livio",
       "rabanser",
       "lorenzetti"
-    ],
-    "bg": "linear-gradient(to right, #d1d0d0 50%, #dad9d7 50%)"
+    ]
   },
   {
-    "slug": "uomo-cortina",
-    "nome": "Cortina",
+    "slug": "uomo-falcade-dakar-verde",
+    "modello": "Falcade",
+    "materiale": "Dakar",
     "linea": "uomo",
-    "cerca": "cortina",
+    "colori": [
+      "Testa di moro",
+      "Verde",
+      "Senape"
+    ],
+    "cerca": "falcade",
     "shop": [
+      "stimm",
+      "mengotti",
       "lagazoi",
-      "rabanser"
-    ],
-    "bg": "linear-gradient(to bottom, #e5e3e4 50%, #e0e3df 50%)"
+      "caneppele",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
   },
   {
-    "slug": "uomo-lussari",
-    "nome": "Lussari",
+    "slug": "uomo-falcade-suede-rhum",
+    "modello": "Falcade",
+    "materiale": "Suede",
     "linea": "uomo",
+    "colori": [
+      "Alabama",
+      "Apache",
+      "Ambrato",
+      "Seminole",
+      "Tabacco",
+      "Pilota",
+      "Rhum",
+      "Saraceno",
+      "Tex",
+      "Aneto",
+      "Ossido",
+      "Carbonio"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "caneppele",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "uomo-falcade-heritage-ossido",
+    "modello": "Falcade",
+    "materiale": "Heritage",
+    "linea": "uomo",
+    "colori": [
+      "Alabama",
+      "Apache",
+      "Ambrato",
+      "Seminole",
+      "Tabacco",
+      "Pilota",
+      "Rhum",
+      "Saraceno",
+      "Tex",
+      "Aneto",
+      "Ossido",
+      "Carbonio"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "caneppele",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "uomo-lussari-aneto",
+    "modello": "Lussari",
+    "materiale": "",
+    "linea": "uomo",
+    "colori": [
+      "Alabama",
+      "Apache",
+      "Ambrato",
+      "Seminole",
+      "Tabacco",
+      "Pilota",
+      "Rhum",
+      "Saraceno",
+      "Tex",
+      "Aneto",
+      "Ossido",
+      "Carbonio"
+    ],
     "cerca": "lussari",
     "shop": [
       "caneppele",
       "livio",
       "rabanser"
-    ],
-    "bg": "linear-gradient(to bottom, #e7e7e7 50%, #e0dfda 50%)"
+    ]
+  },
+  {
+    "slug": "uomo-corvara",
+    "modello": "Corvara",
+    "materiale": "",
+    "linea": "uomo",
+    "colori": [],
+    "cerca": "corvara",
+    "shop": []
+  },
+  {
+    "slug": "uomo-lagazuoi",
+    "modello": "Lagazuoi",
+    "materiale": "",
+    "linea": "uomo",
+    "colori": [],
+    "cerca": "lagazuoi",
+    "shop": []
   },
   {
     "slug": "uomo-groste",
-    "nome": "Grostè",
+    "modello": "Grostè",
+    "materiale": "",
     "linea": "uomo",
+    "colori": [],
     "cerca": "groste",
     "shop": [
       "rabanser",
       "lorenzetti"
-    ],
-    "bg": "linear-gradient(to right, #e8e7e8 50%, #f1f0f0 50%)"
+    ]
   },
   {
-    "slug": "uomo-city",
-    "nome": "City",
+    "slug": "uomo-city-corvino",
+    "modello": "City",
+    "materiale": "",
     "linea": "uomo",
+    "colori": [
+      "Aneto",
+      "Corvino",
+      "Pilota"
+    ],
     "cerca": "city",
     "shop": [
       "stimm",
       "rabanser"
-    ],
-    "bg": "linear-gradient(to bottom, #f3f1f0 50%, #ffffff 50%)"
-  },
-  {
-    "slug": "uomo-corvara",
-    "nome": "Corvara",
-    "linea": "uomo",
-    "cerca": "corvara",
-    "shop": [],
-    "bg": "linear-gradient(to bottom, #fdfdfd 50%, #ebece8 50%)"
-  },
-  {
-    "slug": "uomo-lagazuoi",
-    "nome": "Lagazuoi",
-    "linea": "uomo",
-    "cerca": "lagazuoi",
-    "shop": [],
-    "bg": "linear-gradient(to bottom, #fefefe 50%, #f6f6f0 50%)"
+    ]
   }
 ];

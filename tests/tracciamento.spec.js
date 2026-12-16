@@ -38,8 +38,8 @@ test.describe("Registrazione dei clic", () => {
     await clic(link);
     const ev = await ga(page);
     expect(ev.at(-1)[1]).toBe("click_shop_online");
-    expect(ev.at(-1)[2]).toMatchObject({ nome_negozio: "Stimm", modello: "Cortina Donna" });
-    expect((await fb(page)).at(-1)).toEqual(["trackCustom", "ClickShop", { content_name: "Stimm", content_category: "Cortina Donna" }]);
+    expect(ev.at(-1)[2]).toMatchObject({ nome_negozio: "Stimm", modello: "Cortina Pelle martellata Donna" });
+    expect((await fb(page)).at(-1)).toEqual(["trackCustom", "ClickShop", { content_name: "Stimm", content_category: "Cortina Pelle martellata Donna" }]);
   });
 
   test("clic su mappa, telefono e shop di un rivenditore", async ({ page }) => {

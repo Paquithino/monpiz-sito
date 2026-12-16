@@ -393,22 +393,28 @@ function renderShopCatalog() {
     .filter((m) => !catShop || m.shop.includes(catShop))
     .sort((a, b) => (b.shop.length > 0) - (a.shop.length > 0)); // prima i modelli che si comprano online
   const lineName = (m) => t(m.linea === "donna" ? "sizes.women" : "sizes.men");
+  const matName = (m) => m.materiale ? t(`mat.${m.materiale}`) : "";
+  const colorsText = (m) => !m.colori.length ? "" : m.colori.length <= 3 ? m.colori.join(" · ") : t("shopcat.colors", { n: m.colori.length });
   grid.innerHTML = list.map((m) => {
+    const full = `${m.modello}${m.materiale ? " " + matName(m) : ""} ${lineName(m)}`;
     const buy = m.shop.length ? `
       <p class="shopcat__label">${esc(t("shopcat.buy"))}</p>
       <ul class="shopcat__buy">${m.shop.map((id) => shopById[id]).filter(Boolean).map((sh) => `
         <li><a class="${sh.id === catShop ? "is-on" : ""}" href="${esc(shopLink(sh, m))}" target="_blank" rel="noopener"
-          data-shop="${esc(sh.nome)}" data-model="${esc(`${m.nome} ${lineName(m)}`)}"
-          aria-label="${esc(t("shopcat.go", { model: `${m.nome} ${lineName(m)}`, shop: sh.nome }))}">${esc(sh.nome)} <span aria-hidden="true">↗</span></a></li>`).join("")}
+          data-shop="${esc(sh.nome)}" data-model="${esc(full)}"
+          aria-label="${esc(t("shopcat.go", { model: full, shop: sh.nome }))}">${esc(sh.nome)} <span aria-hidden="true">↗</span></a></li>`).join("")}
       </ul>` : `
       <p class="shopcat__store">${esc(t("shopcat.inStore"))} <a href="/rivenditori/">${esc(t("shopcat.findStore"))} <span aria-hidden="true">→</span></a></p>`;
     return `
     <li class="coll-card shopcat__card${m.shop.length ? "" : " is-store"}" data-model="${m.slug}">
       <span class="coll-card__media">
-        <img class="coll-card__img" src="/img/modelli/${m.slug}.webp" alt="${esc(t("model.photo", { name: m.nome }))}" width="1000" height="700" loading="lazy">
+        <img class="coll-card__img" src="/img/catalogo/${m.slug}.webp" alt="${esc(t("model.photo", { name: full }))}" loading="lazy">
         <span class="coll-card__num">${esc(lineName(m))}</span>
       </span>
-      <span class="coll-card__info"><span class="coll-card__name">${esc(m.nome)}</span></span>
+      <span class="coll-card__info shopcat__info">
+        <span class="coll-card__name">${esc(m.modello)}${m.materiale ? ` <em class="shopcat__mat">${esc(matName(m))}</em>` : ""}</span>
+        ${m.colori.length ? `<span class="shopcat__colors">${esc(colorsText(m))}</span>` : ""}
+      </span>
       <div class="shopcat__body">${buy}</div>
     </li>`;
   }).join("");

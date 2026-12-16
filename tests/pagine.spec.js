@@ -162,14 +162,17 @@ test.describe("Shop online: catalogo modelli → shop dei rivenditori", () => {
   test("filtri Donna/Uomo e per shop, link con UTM", async ({ page }) => {
     await openPage(page, "/shop-online/");
     const cards = page.locator(".shopcat__card");
-    await expect(cards).toHaveCount(14);
+    await expect(cards).toHaveCount(25);
+    // una scheda per materiale: Cortina in pelle martellata, Dakar e suede
+    await expect(page.locator('.shopcat__card[data-model^="donna-cortina-"]')).toHaveCount(3);
+    await expect(page.locator(".shopcat__mat").first()).toBeVisible();
     await page.locator('[data-shopcat-line="donna"]').click();
-    await expect(cards).toHaveCount(7);
-    await expect(page.locator("[data-shopcat-count]")).toContainText("7");
+    await expect(cards).toHaveCount(13);
+    await expect(page.locator("[data-shopcat-count]")).toContainText("13");
     await page.locator('[data-shopcat-line="tutti"]').click();
     await page.locator("[data-shopcat-shop]").selectOption("stimm");
-    await expect(cards).toHaveCount(4);
-    await expect(page.locator(".shopcat__buy a.is-on")).toHaveCount(4);
+    await expect(cards).toHaveCount(13);
+    await expect(page.locator(".shopcat__buy a.is-on")).toHaveCount(13);
     const href = await page.locator(".shopcat__buy a").first().getAttribute("href");
     expect(href).toContain("monpiz");
     expect(href).toContain("utm_source=monpiz.it");
