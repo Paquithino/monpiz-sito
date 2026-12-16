@@ -12,9 +12,13 @@ test.use({ ignoreHTTPSErrors: false });
 test("tutti i link esterni rispondono", async ({ page, request }, testInfo) => {
   test.setTimeout(180_000);
   test.skip(testInfo.project.name !== "desktop", "basta controllarli una volta");
+  const grab = () => page.evaluate(() =>
+    [...document.querySelectorAll('a[href^="https://"]')].map((a) => a.getAttribute("href").split("#")[0]));
   await openHome(page);
-  const urls = [...new Set(await page.evaluate(() =>
-    [...document.querySelectorAll('a[href^="https://"]')].map((a) => a.getAttribute("href").split("#")[0])))];
+  const home = await grab();
+  await page.goto("/shop-online/");          // anche i link del catalogo "Shop online" (ricerca dei modelli negli shop)
+  await page.locator(".shopcat__buy a").first().waitFor();
+  const urls = [...new Set([...home, ...(await grab())])];
   const failures = [];
   const warnings = [];
   for (const url of urls) {

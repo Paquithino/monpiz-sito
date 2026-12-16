@@ -173,10 +173,30 @@
       <nav class="crumbs" aria-label="Sei qui" data-i18n-attr="aria-label:crumb.label"><a href="/">MonPiz</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="page.shops.h1">Shop online</span></nav>
       <p class="eyebrow" data-i18n="page.shops.eyebrow">Acquista online</p>
       <h1 class="h2 h2--big page-head__title" id="page-t" data-i18n="page.shops.h1">Shop online</h1>
-      <p class="lead page-head__lead" data-i18n="page.shops.lead">Acquista online dai nostri rivenditori: troverai già filtrati i modelli attualmente disponibili.</p>
+      <p class="lead page-head__lead" data-i18n="page.shops.lead">Scegli il modello e acquistalo sullo shop online di un rivenditore autorizzato: ti portiamo direttamente alle pedule MonPiz.</p>
     </header>
+    <!-- ===== CATALOGO: modelli MonPiz → shop dei rivenditori (disegnato da js/main.js, dati in js/data.js) ===== -->
+    <section class="shopcat" aria-labelledby="page-t">
+      <div class="coll-bar shopcat__bar">
+        <div class="shopcat__filters" role="group" aria-label="Linea" data-i18n-attr="aria-label:sizes.lines">
+          <button type="button" data-shopcat-line="tutti" aria-pressed="true" data-i18n="shopcat.all">Tutti</button>
+          <button type="button" data-shopcat-line="donna" aria-pressed="false" data-i18n="sizes.women">Donna</button>
+          <button type="button" data-shopcat-line="uomo" aria-pressed="false" data-i18n="sizes.men">Uomo</button>
+        </div>
+        <div class="coll-bar__count">
+          <label class="shopcat__shop"><span class="sr-only" data-i18n="shopcat.shopLabel">Shop</span>
+            <select data-shopcat-shop><option value="">Tutti gli shop</option></select>
+          </label>
+          <span data-shopcat-count></span>
+        </div>
+      </div>
+      <ul class="coll-grid shopcat__grid" data-shopcat-grid></ul>
+      <p class="shopcat__note wrap" data-i18n="shopcat.note">Il pulsante apre lo shop del rivenditore già sulla ricerca del modello. Prezzi, taglie disponibili, pagamento, spedizione e resi sono gestiti dal rivenditore.</p>
+    </section>
+
     <!-- ===== ELENCO DEGLI SHOP (disegnato da js/main.js) ===== -->
-    <section class="shops shops--page" id="shop-online" aria-labelledby="page-t">
+    <section class="shops shops--page" id="shop-online" aria-labelledby="shops-all-t">
+      <div class="shops__head wrap"><h2 class="h2" id="shops-all-t" data-i18n="shopcat.allShops">Tutti gli shop online</h2></div>
       <div class="shops__inner wrap">
         <img class="shops__img" src="/img/shop.webp" alt="Pedule MonPiz in pelle martellata bianca su un ceppo di legno" data-i18n-attr="alt:shops.alt" width="1000" height="1498" loading="lazy">
         <ul class="shops__list" data-shops></ul>

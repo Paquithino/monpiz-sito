@@ -32,6 +32,16 @@ test.describe("Registrazione dei clic", () => {
     expect(await fb(page)).toEqual([["trackCustom", "ClickShop", { content_name: nome }]]);
   });
 
+  test("clic su un modello del catalogo: shop e modello", async ({ page }) => {
+    await apri(page, "/shop-online/", { statistiche: true, marketing: true });
+    const link = page.locator(".shopcat__buy a").first();
+    await clic(link);
+    const ev = await ga(page);
+    expect(ev.at(-1)[1]).toBe("click_shop_online");
+    expect(ev.at(-1)[2]).toMatchObject({ nome_negozio: "Stimm", modello: "Cortina Donna" });
+    expect((await fb(page)).at(-1)).toEqual(["trackCustom", "ClickShop", { content_name: "Stimm", content_category: "Cortina Donna" }]);
+  });
+
   test("clic su mappa, telefono e shop di un rivenditore", async ({ page }) => {
     await apri(page, "/rivenditori/", { statistiche: true, marketing: true });
     const negozio = page.locator(".store", { has: page.locator("a.is-shop") }).first();

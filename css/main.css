@@ -645,10 +645,17 @@ body.has-cookie .wa { opacity: 0; pointer-events: none; }
 .coll-bar__count a:hover { color: var(--olive); }
 
 .coll { padding-bottom: var(--section); }
-.coll-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 2px; background: var(--paper); }
+.coll-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: var(--paper); }
 .coll-card { display: grid; align-content: start; background: var(--paper); scroll-margin-top: calc(var(--hdr-h) + 1rem); }
 .coll-card__link { display: block; color: inherit; text-decoration: none; }
-.coll-card__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
+/* le foto da studio hanno il fondo già portato al colore carta (#EFECE2): la pedula sembra appoggiata sulla pagina.
+   La sfumatura sui bordi nasconde gli ultimi residui del fondo. */
+.coll-card__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); }
+.coll-card__img, .lb-idx__media img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect; }
 .coll-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
 .coll-card__link:hover .coll-card__img { transform: scale(1.035); }
 .coll-card__num { position: absolute; top: 1rem; left: 1rem; padding: 0.3rem 0.5rem; background: rgba(239, 236, 226, 0.88);
@@ -659,6 +666,26 @@ body.has-cookie .wa { opacity: 0; pointer-events: none; }
 .coll-card__link:hover .coll-card__cta { color: var(--olive); }
 .coll-card__desc { margin: 0 var(--gutter) 2rem; padding: 0; max-width: 34rem; font-size: 0.9rem; line-height: 1.55; color: var(--muted);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* catalogo "Shop online": modelli → shop dei rivenditori */
+.shopcat { padding-bottom: var(--section); }
+.shopcat__filters { display: flex; gap: 0; }
+.shopcat__filters button { min-height: 2.5rem; padding: 0 1.1rem; border: 1px solid var(--rule); background: transparent; color: var(--muted);
+  font: 600 0.75rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.shopcat__filters button + button { border-left: 0; }
+.shopcat__filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.shopcat__filters button:focus-visible, .shopcat__shop select:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.shopcat__shop select { min-height: 2.5rem; padding: 0 2rem 0 0.75rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 500 0.875rem/1 var(--sans); }
+.shopcat__body { padding: 0.35rem var(--gutter) 2rem; }
+.shopcat__label { margin: 0 0 0.6rem; font: 600 0.6875rem/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); }
+.shopcat__buy { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.shopcat__buy a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.5rem; padding: 0 0.85rem; border: 1px solid var(--ink);
+  color: var(--ink); text-decoration: none; font: 500 0.875rem/1 var(--sans); transition: background-color .2s ease, color .2s ease; }
+.shopcat__buy a:hover, .shopcat__buy a.is-on { background: var(--ink); color: var(--white); }
+.shopcat__store { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.shopcat__store a { color: var(--ink); }
+.shopcat__card.is-store .coll-card__img { opacity: 0.78; }
+.shopcat__note { margin: 1.5rem auto 0; max-width: 46rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
 
 /* fascia "Dove trovarle" */
 .where { padding-block: var(--section); background: var(--forest); color: var(--on-dark); }
@@ -710,6 +737,7 @@ body.has-cookie .wa { opacity: 0; pointer-events: none; }
   .coll-bar { padding-inline: var(--side); }
   .coll-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .coll-card__info { padding: 1.25rem 1.5rem 0.4rem; }
+  .shopcat__body { padding: 0.4rem 1.5rem 2.25rem; }
   .coll-card__desc { margin: 0 1.5rem 2.5rem; }
   .where__inner { max-width: none; padding-inline: var(--side); }
   .next__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3rem; }

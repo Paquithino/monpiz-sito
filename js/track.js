@@ -21,6 +21,8 @@ export function classify(a) {
   const store = a.closest(".store");
   const isMaps = /google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google/.test(href);
 
+  // catalogo "Shop online": pulsante di un modello verso uno shop
+  if (a.closest(".shopcat__buy")) return { tipo: "shop", nome: a.dataset.shop || "", modello: a.dataset.model || "" };
   // elenco "Shop online"
   if (a.closest(".shop")) return { tipo: "shop", nome: txt(a.querySelector(".shop__name")) };
   // pulsante "Shop online ↗" nella scheda di un negozio
@@ -48,8 +50,8 @@ function send(info, href) {
   if (!gtag && !fbq) return; // nessun consenso: non si registra niente
 
   if (info.tipo === "shop") {
-    gtag?.("event", "click_shop_online", { nome_negozio: info.nome, link_url: href, pagina });
-    fbq?.("trackCustom", "ClickShop", { content_name: info.nome });
+    gtag?.("event", "click_shop_online", { nome_negozio: info.nome, ...(info.modello ? { modello: info.modello } : {}), link_url: href, pagina });
+    fbq?.("trackCustom", "ClickShop", { content_name: info.nome, ...(info.modello ? { content_category: info.modello } : {}) });
   } else if (info.tipo === "rivenditore") {
     gtag?.("event", "click_rivenditore", { nome_negozio: info.nome, azione: info.azione, link_url: href, pagina });
     fbq?.("track", "FindLocation", { content_name: info.nome });

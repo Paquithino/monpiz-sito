@@ -157,3 +157,28 @@ test.describe("Home → pagine", () => {
     await expect(page).toHaveURL(/\/guida-taglie\/$/);
   });
 });
+
+test.describe("Shop online: catalogo modelli → shop dei rivenditori", () => {
+  test("filtri Donna/Uomo e per shop, link con UTM", async ({ page }) => {
+    await openPage(page, "/shop-online/");
+    const cards = page.locator(".shopcat__card");
+    await expect(cards).toHaveCount(14);
+    await page.locator('[data-shopcat-line="donna"]').click();
+    await expect(cards).toHaveCount(7);
+    await expect(page.locator("[data-shopcat-count]")).toContainText("7");
+    await page.locator('[data-shopcat-line="tutti"]').click();
+    await page.locator("[data-shopcat-shop]").selectOption("stimm");
+    await expect(cards).toHaveCount(4);
+    await expect(page.locator(".shopcat__buy a.is-on")).toHaveCount(4);
+    const href = await page.locator(".shopcat__buy a").first().getAttribute("href");
+    expect(href).toContain("monpiz");
+    expect(href).toContain("utm_source=monpiz.it");
+    await expect(page.locator(".shopcat__buy a").first()).toHaveAttribute("target", "_blank");
+    // i modelli solo in negozio rimandano ai rivenditori
+    await page.locator("[data-shopcat-shop]").selectOption("");
+    await expect(page.locator(".shopcat__card.is-store")).toHaveCount(5);
+    await expect(page.locator('.shopcat__card.is-store a[href="/rivenditori/"]').first()).toBeVisible();
+    // l'elenco completo degli shop resta sotto
+    await expect(page.locator(".shop a")).toHaveCount(7);
+  });
+});

@@ -3,7 +3,7 @@
    mappa e rivenditori, shop online, comparsa delle sezioni.
    I testi stanno in i18n.js (italiano e inglese). */
 
-import { RIVENDITORI, MAPPA, MODELLI, CONTATTI, TAGLIE } from "./data.js";
+import { RIVENDITORI, MAPPA, MODELLI, CONTATTI, TAGLIE, SHOP_ONLINE, CATALOGO_ONLINE } from "./data.js";
 import { applyLang, initialLang, getLang, t } from "./i18n.js";
 import { initConsent } from "./consent.js";
 import { initTracking } from "./track.js";
@@ -126,6 +126,7 @@ function setLang(lang) {
   $$("[data-lang]").forEach((b) => b.setAttribute("aria-current", String(b.dataset.lang === getLang())));
   renderDealers();
   renderShops();
+  renderShopCatalog();
   renderSearch();
   renderSizes();
   localizeLookbook();
@@ -363,6 +364,64 @@ function renderShops() {
     </a></li>`).join("");
 }
 
+/* ---------- catalogo "Shop online": modelli MonPiz → shop dei rivenditori ---------- */
+let catLine = "tutti";   // filtro linea: tutti / donna / uomo
+let catShop = "";        // filtro shop ("" = tutti)
+const shopById = Object.fromEntries(SHOP_ONLINE.map((s) => [s.id, s]));
+
+/* link alla ricerca del modello nello shop, con i parametri che dicono al rivenditore che il cliente arriva da MonPiz */
+function shopLink(shop, model) {
+  const url = new URL(shop.cerca.replace("{q}", encodeURIComponent(model.cerca)));
+  url.searchParams.set("utm_source", "monpiz.it");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", "shop_online");
+  url.searchParams.set("utm_content", model.slug);
+  return url.href;
+}
+
+function renderShopCatalog() {
+  const grid = $("[data-shopcat-grid]");
+  if (!grid) return;
+  const select = $("[data-shopcat-shop]");
+  if (select) {
+    select.innerHTML = `<option value="">${esc(t("shopcat.anyShop"))}</option>` +
+      SHOP_ONLINE.map((sh) => `<option value="${sh.id}"${sh.id === catShop ? " selected" : ""}>${esc(sh.nome)}</option>`).join("");
+  }
+  $$("[data-shopcat-line]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shopcatLine === catLine)));
+  const list = CATALOGO_ONLINE
+    .filter((m) => catLine === "tutti" || m.linea === catLine)
+    .filter((m) => !catShop || m.shop.includes(catShop))
+    .sort((a, b) => (b.shop.length > 0) - (a.shop.length > 0)); // prima i modelli che si comprano online
+  const lineName = (m) => t(m.linea === "donna" ? "sizes.women" : "sizes.men");
+  grid.innerHTML = list.map((m) => {
+    const buy = m.shop.length ? `
+      <p class="shopcat__label">${esc(t("shopcat.buy"))}</p>
+      <ul class="shopcat__buy">${m.shop.map((id) => shopById[id]).filter(Boolean).map((sh) => `
+        <li><a class="${sh.id === catShop ? "is-on" : ""}" href="${esc(shopLink(sh, m))}" target="_blank" rel="noopener"
+          data-shop="${esc(sh.nome)}" data-model="${esc(`${m.nome} ${lineName(m)}`)}"
+          aria-label="${esc(t("shopcat.go", { model: `${m.nome} ${lineName(m)}`, shop: sh.nome }))}">${esc(sh.nome)} <span aria-hidden="true">↗</span></a></li>`).join("")}
+      </ul>` : `
+      <p class="shopcat__store">${esc(t("shopcat.inStore"))} <a href="/rivenditori/">${esc(t("shopcat.findStore"))} <span aria-hidden="true">→</span></a></p>`;
+    return `
+    <li class="coll-card shopcat__card${m.shop.length ? "" : " is-store"}" data-model="${m.slug}">
+      <span class="coll-card__media">
+        <img class="coll-card__img" src="/img/modelli/${m.slug}.webp" alt="${esc(t("model.photo", { name: m.nome }))}" width="1000" height="700" loading="lazy">
+        <span class="coll-card__num">${esc(lineName(m))}</span>
+      </span>
+      <span class="coll-card__info"><span class="coll-card__name">${esc(m.nome)}</span></span>
+      <div class="shopcat__body">${buy}</div>
+    </li>`;
+  }).join("");
+  const count = $("[data-shopcat-count]");
+  if (count) count.textContent = t("shopcat.count", { n: list.length });
+}
+
+function initShopCatalog() {
+  if (!$("[data-shopcat-grid]")) return;
+  $$("[data-shopcat-line]").forEach((b) => b.addEventListener("click", () => { catLine = b.dataset.shopcatLine; renderShopCatalog(); }));
+  $("[data-shopcat-shop]")?.addEventListener("change", (e) => { catShop = e.target.value; renderShopCatalog(); });
+}
+
 /* ---------- comparsa dolce delle sezioni ---------- */
 function initReveal() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
@@ -383,6 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSearch();
   initLang();
   initSizes();
+  initShopCatalog();
   setLang(initialLang()); // traduce la pagina e disegna rivenditori, mappa e shop
   initConsent();          // banner cookie al primo accesso
   initTracking();         // registra i clic verso shop, rivenditori e contatti (solo con il consenso)

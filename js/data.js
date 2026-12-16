@@ -391,3 +391,203 @@ export const TAGLIE = {
     { it: 46, da: 29.0, a: 29.6 },
   ],
 };
+
+/* Catalogo "Shop online": quali modelli si comprano online e da chi.
+   - SHOP_ONLINE: gli shop dei rivenditori. "cerca" è l'indirizzo della ricerca MonPiz del loro sito:
+     {q} viene sostituito con il nome del modello (es. "monpiz cortina"). Così il link resta valido
+     anche quando cambiano colori e stagioni.
+   - CATALOGO_ONLINE: un modello per scheda (foto da studio in img/modelli/<slug>.webp) e gli shop
+     che lo vendono. Lista vuota = solo nei negozi.
+   Per aggiungere o togliere un modello da uno shop basta modificare la lista "shop". */
+export const SHOP_ONLINE = [
+  {
+    "id": "stimm",
+    "nome": "Stimm",
+    "cerca": "https://stimm.com/search?type=product&q=monpiz+{q}"
+  },
+  {
+    "id": "mengotti",
+    "nome": "Mengotti",
+    "cerca": "https://mengotti-online.com/search?type=product&q=monpiz+{q}"
+  },
+  {
+    "id": "lagazoi",
+    "nome": "Botëghes Lagazoi",
+    "cerca": "https://shop-lagazoi.it/search?q=monpiz+{q}"
+  },
+  {
+    "id": "caneppele",
+    "nome": "Caneppele",
+    "cerca": "https://www.caneppele.it/it/ricerca?controller=search&s=monpiz+{q}"
+  },
+  {
+    "id": "livio",
+    "nome": "Livio Sport",
+    "cerca": "https://www.liviosport.it/it/ricerca?controller=search&s=mon+piz+{q}"
+  },
+  {
+    "id": "rabanser",
+    "nome": "Rabanser",
+    "cerca": "https://www.rabanser.com/it/-ricerca-monpiz-{q}/"
+  },
+  {
+    "id": "lorenzetti",
+    "nome": "Lorenzetti",
+    "cerca": "https://www.lorenzetti.com/it-IT/products/search?searchKey=monpiz+{q}"
+  }
+];
+
+export const CATALOGO_ONLINE = [
+  {
+    "slug": "donna-cortina",
+    "nome": "Cortina",
+    "linea": "donna",
+    "cerca": "cortina",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ],
+    "bg": "linear-gradient(to bottom, #dbdada 50%, #d6d9d4 50%)"
+  },
+  {
+    "slug": "donna-falcade",
+    "nome": "Falcade",
+    "linea": "donna",
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ],
+    "bg": "linear-gradient(to bottom, #efecee 50%, #dcdcd7 50%)"
+  },
+  {
+    "slug": "donna-ortisei",
+    "nome": "Ortisei",
+    "linea": "donna",
+    "cerca": "ortisei",
+    "shop": [
+      "rabanser",
+      "lorenzetti"
+    ],
+    "bg": "linear-gradient(to bottom, #e7e5e5 50%, #d7d8d3 50%)"
+  },
+  {
+    "slug": "donna-anfibio-stringato",
+    "nome": "Anfibio stringato",
+    "linea": "donna",
+    "cerca": "anfibio",
+    "shop": [
+      "rabanser"
+    ],
+    "bg": "linear-gradient(to right, #e1e2e3 50%, #fbfdfd 50%)"
+  },
+  {
+    "slug": "donna-lagazuoi",
+    "nome": "Lagazuoi",
+    "linea": "donna",
+    "cerca": "lagazuoi",
+    "shop": [],
+    "bg": "linear-gradient(to right, #f5f3f3 50%, #fcfbfc 50%)"
+  },
+  {
+    "slug": "donna-orma",
+    "nome": "Orma",
+    "linea": "donna",
+    "cerca": "orma",
+    "shop": [],
+    "bg": "linear-gradient(to right, #c8c5c6 50%, #f1f0f0 50%)"
+  },
+  {
+    "slug": "donna-urban",
+    "nome": "Urban",
+    "linea": "donna",
+    "cerca": "urban",
+    "shop": [],
+    "bg": "linear-gradient(to right, #f9f9f9 50%, #fbfbfb 50%)"
+  },
+  {
+    "slug": "uomo-falcade",
+    "nome": "Falcade",
+    "linea": "uomo",
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "caneppele",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ],
+    "bg": "linear-gradient(to right, #d1d0d0 50%, #dad9d7 50%)"
+  },
+  {
+    "slug": "uomo-cortina",
+    "nome": "Cortina",
+    "linea": "uomo",
+    "cerca": "cortina",
+    "shop": [
+      "lagazoi",
+      "rabanser"
+    ],
+    "bg": "linear-gradient(to bottom, #e5e3e4 50%, #e0e3df 50%)"
+  },
+  {
+    "slug": "uomo-lussari",
+    "nome": "Lussari",
+    "linea": "uomo",
+    "cerca": "lussari",
+    "shop": [
+      "caneppele",
+      "livio",
+      "rabanser"
+    ],
+    "bg": "linear-gradient(to bottom, #e7e7e7 50%, #e0dfda 50%)"
+  },
+  {
+    "slug": "uomo-groste",
+    "nome": "Grostè",
+    "linea": "uomo",
+    "cerca": "groste",
+    "shop": [
+      "rabanser",
+      "lorenzetti"
+    ],
+    "bg": "linear-gradient(to right, #e8e7e8 50%, #f1f0f0 50%)"
+  },
+  {
+    "slug": "uomo-city",
+    "nome": "City",
+    "linea": "uomo",
+    "cerca": "city",
+    "shop": [
+      "stimm",
+      "rabanser"
+    ],
+    "bg": "linear-gradient(to bottom, #f3f1f0 50%, #ffffff 50%)"
+  },
+  {
+    "slug": "uomo-corvara",
+    "nome": "Corvara",
+    "linea": "uomo",
+    "cerca": "corvara",
+    "shop": [],
+    "bg": "linear-gradient(to bottom, #fdfdfd 50%, #ebece8 50%)"
+  },
+  {
+    "slug": "uomo-lagazuoi",
+    "nome": "Lagazuoi",
+    "linea": "uomo",
+    "cerca": "lagazuoi",
+    "shop": [],
+    "bg": "linear-gradient(to bottom, #fefefe 50%, #f6f6f0 50%)"
+  }
+];
