@@ -54,14 +54,16 @@ test.describe("Pagine interne", () => {
 });
 
 test.describe("Pagine Donna e Uomo", () => {
-  for (const [path, linea] of [["/donna/", "donna"], ["/uomo/", "uomo"]]) {
-    test(`${path} mostra 7 modelli, ognuno con foto, descrizione e link al lookbook`, async ({ page }) => {
+  for (const [path, linea, n] of [["/donna/", "donna", 13], ["/uomo/", "uomo", 12]]) {
+    test(`${path} mostra tutte le varianti dei 7 modelli, ognuna con foto, descrizione e link al lookbook`, async ({ page }) => {
       await openPage(page, path);
       const models = page.locator(".coll-card");
-      await expect(models).toHaveCount(7);
+      await expect(models).toHaveCount(n);
+      await expect(page.locator(".coll-card[id]")).toHaveCount(7);   // un'ancora per modello (es. #donna-cortina)
       for (const m of await models.all()) {
-        const id = await m.getAttribute("id");
-        expect(id.startsWith(`${linea}-`)).toBe(true);
+        const v = await m.getAttribute("data-variant");
+        expect(v.startsWith(`${linea}-`)).toBe(true);
+        const id = v.split("-").slice(0, 2).join("-") === `${linea}-anfibio` ? `${linea}-anfibio-stringato` : v.split("-").slice(0, 2).join("-");
         await expect(m.locator(".coll-card__desc")).not.toBeEmpty();
         await expect(m.locator(".coll-card__img")).toHaveAttribute("alt", /^Pedula MonPiz /);
         await expect(m.locator(".coll-card__link")).toHaveAttribute("href", `https://lookbook.monpiz.it/#${id}`);
@@ -76,7 +78,7 @@ test.describe("Pagine Donna e Uomo", () => {
     await openPage(page, "/donna/", { lang: "en" });
     await expect(page.locator("h1")).toHaveText("Women's collection");
     await expect(page.locator("#donna-cortina .coll-card__link")).toHaveAttribute("href", "https://lookbook.monpiz.it/en.html#women-cortina");
-    await expect(page.locator(".coll-bar__count")).toContainText("7 models");
+    await expect(page.locator(".coll-bar__count")).toContainText("7 models · 13 variants");
     await expect(page).toHaveTitle(/women's collection/i);
   });
 });
@@ -183,5 +185,33 @@ test.describe("Shop online: catalogo modelli → shop dei rivenditori", () => {
     await expect(page.locator('.shopcat__card.is-store a[href="/rivenditori/"]').first()).toBeVisible();
     // l'elenco completo degli shop resta sotto
     await expect(page.locator(".shop a")).toHaveCount(7);
+  });
+});
+
+test.describe("Collezioni: una scheda per materiale e vista a griglia da telefono", () => {
+  test("Donna e Uomo mostrano tutte le varianti", async ({ page }) => {
+    await openPage(page, "/donna/");
+    await expect(page.locator(".coll-card")).toHaveCount(13);
+    await expect(page.locator('.coll-card[data-variant^="donna-falcade-"]')).toHaveCount(5);
+    await expect(page.locator("#donna-cortina .shopcat__mat")).toHaveText("Pelle martellata");
+    await openPage(page, "/uomo/");
+    await expect(page.locator(".coll-card")).toHaveCount(12);
+  });
+
+  test("vista a griglia: solo sul telefono, ricordata tra le pagine", async ({ page }, testInfo) => {
+    await openPage(page, "/donna/");
+    const tog = page.locator('button[data-view="grid"]');
+    if (testInfo.project.name !== "mobile") { await expect(tog).toBeHidden(); return; }
+    await tog.click();
+    await expect(page.locator("html")).toHaveAttribute("data-layout", "grid");
+    const cols = await page.locator(".coll-grid").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+    expect(cols).toBe(2);
+    // nello shop la griglia resta e "Da N shop" riporta alla vista grande su quella scheda
+    await openPage(page, "/shop-online/");
+    await expect(page.locator("html")).toHaveAttribute("data-layout", "grid");
+    await expect(page.locator(".shopcat__buy").first()).toBeHidden();
+    await page.locator(".shopcat__more").nth(2).click();
+    await expect(page.locator("html")).toHaveAttribute("data-layout", "list");
+    await expect(page.locator(".shopcat__buy").first()).toBeVisible();
   });
 });

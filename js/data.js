@@ -637,6 +637,7 @@ export const CATALOGO_ONLINE = [
     ],
     "cerca": "ortisei",
     "shop": [
+      "livio",
       "rabanser",
       "lorenzetti"
     ]
@@ -667,6 +668,7 @@ export const CATALOGO_ONLINE = [
     "colori": [],
     "cerca": "anfibio",
     "shop": [
+      "livio",
       "rabanser"
     ]
   },
@@ -682,6 +684,7 @@ export const CATALOGO_ONLINE = [
     "cerca": "cortina",
     "shop": [
       "lagazoi",
+      "livio",
       "rabanser"
     ]
   },
@@ -698,6 +701,7 @@ export const CATALOGO_ONLINE = [
     "cerca": "cortina",
     "shop": [
       "lagazoi",
+      "livio",
       "rabanser"
     ]
   },
@@ -724,6 +728,7 @@ export const CATALOGO_ONLINE = [
     "cerca": "cortina",
     "shop": [
       "lagazoi",
+      "livio",
       "rabanser"
     ]
   },
@@ -817,7 +822,7 @@ export const CATALOGO_ONLINE = [
       "Ossido",
       "Carbonio"
     ],
-    "cerca": "falcade",
+    "cerca": "heritage",
     "shop": [
       "stimm",
       "mengotti",

@@ -415,11 +415,32 @@ function renderShopCatalog() {
         <span class="coll-card__name">${esc(m.modello)}${m.materiale ? ` <em class="shopcat__mat">${esc(matName(m))}</em>` : ""}</span>
         ${m.colori.length ? `<span class="shopcat__colors">${esc(colorsText(m))}</span>` : ""}
       </span>
-      <div class="shopcat__body">${buy}</div>
+      <div class="shopcat__body">${buy}${m.shop.length ? `<button type="button" class="shopcat__more" data-goto="${m.slug}">${esc(t("shopcat.nShops", { n: m.shop.length }))} <span aria-hidden="true">→</span></button>` : ""}</div>
     </li>`;
   }).join("");
   const count = $("[data-shopcat-count]");
   if (count) count.textContent = t("shopcat.count", { n: list.length });
+}
+
+/* ---------- vista a griglia da telefono (collezioni e shop online) ---------- */
+function setView(v) {
+  document.documentElement.dataset.layout = v;
+  $$("button[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+  try { localStorage.setItem("monpiz-view", v); } catch {}
+}
+function initViewToggle() {
+  if (!$("button[data-view]")) return;
+  let v = "list";
+  try { v = localStorage.getItem("monpiz-view") === "grid" ? "grid" : "list"; } catch {}
+  setView(v);
+  $$("button[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+  // nello shop, in griglia: "Da N shop →" torna alla vista grande su quella scheda
+  document.addEventListener("click", (e) => {
+    const go = e.target.closest?.("[data-goto]");
+    if (!go) return;
+    setView("list");
+    $(`.shopcat__card[data-model="${go.dataset.goto}"]`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
 }
 
 function initShopCatalog() {
@@ -449,6 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLang();
   initSizes();
   initShopCatalog();
+  initViewToggle();
   setLang(initialLang()); // traduce la pagina e disegna rivenditori, mappa e shop
   initConsent();          // banner cookie al primo accesso
   initTracking();         // registra i clic verso shop, rivenditori e contatti (solo con il consenso)

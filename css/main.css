@@ -690,6 +690,38 @@ body.has-cookie .wa { opacity: 0; pointer-events: none; }
 .shopcat__colors { font-size: 0.8125rem; color: var(--muted); }
 .shopcat__note { margin: 1.5rem auto 0; max-width: 46rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
 
+/* colori e link "Acquista online" nelle schede delle collezioni */
+.coll-card__colors { margin: 0 var(--gutter) 0.35rem; font-size: 0.8125rem; color: var(--muted); }
+.coll-card__shop { display: inline-block; margin: 0.1rem var(--gutter) 0.6rem; font: 600 0.6875rem/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); text-decoration: none; }
+.coll-card__shop:hover { color: var(--ink); }
+.coll-card__name .shopcat__mat { font-style: italic; color: var(--olive); }
+.shopcat__more { display: none; }
+
+/* pulsanti vista grande / griglia: solo sul telefono */
+.viewtog { display: inline-flex; flex: none; }
+.shopcat__bar .coll-bar__count { flex-wrap: wrap; row-gap: 0.75rem; }
+.viewtog button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; }
+.viewtog button + button { border-left: 0; }
+.viewtog button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.viewtog svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.viewtog button[aria-pressed="true"] svg { fill: currentColor; }
+@media (min-width: 40em) { .viewtog { display: none; } }
+@media (max-width: 39.99em) {
+  html[data-layout="grid"] .coll-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.75rem; padding-inline: var(--gutter); }
+  html[data-layout="grid"] .coll-card__info { display: block; padding: 0.5rem 0 0.2rem; }
+  html[data-layout="grid"] .coll-card__name { font-size: 1.15rem; }
+  html[data-layout="grid"] .coll-card__name .shopcat__mat { display: block; font-size: 0.95rem; }
+  html[data-layout="grid"] .coll-card__cta, html[data-layout="grid"] .coll-card__desc,
+  html[data-layout="grid"] .shopcat__label, html[data-layout="grid"] .shopcat__buy { display: none; }
+  html[data-layout="grid"] .coll-card__colors { margin: 0 0 0.3rem; font-size: 0.75rem; }
+  html[data-layout="grid"] .coll-card__shop { margin: 0 0 1.25rem; font-size: 0.625rem; }
+  html[data-layout="grid"] .coll-card__num { top: 0.4rem; left: 0.4rem; font-size: 0.5625rem; padding: 0.2rem 0.35rem; }
+  html[data-layout="grid"] .shopcat__body { padding: 0 0 1.5rem; }
+  html[data-layout="grid"] .shopcat__store { font-size: 0.75rem; }
+  html[data-layout="grid"] .shopcat__more { display: inline-flex; gap: 0.3rem; align-items: center; min-height: 2.25rem; padding: 0 0.7rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 500 0.75rem/1 var(--sans); cursor: pointer; }
+  html[data-layout="grid"] .coll-card__media { aspect-ratio: 1; }
+}
+
 /* fascia "Dove trovarle" */
 .where { padding-block: var(--section); background: var(--forest); color: var(--on-dark); }
 .where .h2 { color: var(--on-dark); margin-bottom: 0.6rem; }
