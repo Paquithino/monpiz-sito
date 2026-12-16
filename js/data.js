@@ -376,17 +376,18 @@ export const CONTATTI = { email: "monpiz@monpiz.it", telefono: "+39 376 066 9500
    contorno su un foglio) da "da" ad "a". Due tabelle, perché i riscontri reali di donne e uomini
    non stanno su una tabella unica:
    - DONNA (36–41): tarata sui clienti → piede 25,3 cm porta il 38 · piede 26,0 cm porta il 40.
-   - UOMO (40–46): dal regolo del cartellino "Taglie & misure" (misura + 0,5 cm, taglia superiore),
-     confermata da un cliente → piede 26,5 cm porta il 42.
+   - UOMO (40–46): tarata sui clienti → piede 26,5 cm porta il 42 · piede 27,5 cm porta il 43.
+     (La tabella ufficiale MonPiz, unica per donna e uomo, coincide con la colonna donna; per l'uomo
+     i clienti portano circa un numero in più.)
    Per migliorarle: annotare altre coppie "cm del piede → numero che porta" e spostare i valori. */
 export const TAGLIE = {
   donna: [
     { it: 36, da: 23.4, a: 23.9 }, { it: 37, da: 24.0, a: 24.6 }, { it: 38, da: 24.7, a: 25.3 },
     { it: 39, da: 25.4, a: 25.9 }, { it: 40, da: 26.0, a: 26.6 }, { it: 41, da: 26.7, a: 27.3 },
   ],
-  uomo: [
-    { it: 40, da: 24.6, a: 25.2 }, { it: 41, da: 25.3, a: 25.9 }, { it: 42, da: 26.0, a: 26.6 },
-    { it: 43, da: 26.7, a: 27.3 }, { it: 44, da: 27.4, a: 28.0 }, { it: 45, da: 28.1, a: 28.6 },
-    { it: 46, da: 28.7, a: 29.3 },
+  uomo: [ // tarata sui clienti: piede 26,5 cm porta il 42 · piede 27,5 cm porta il 43
+    { it: 40, da: 25.0, a: 25.6 }, { it: 41, da: 25.7, a: 26.3 }, { it: 42, da: 26.4, a: 26.9 },
+    { it: 43, da: 27.0, a: 27.6 }, { it: 44, da: 27.7, a: 28.3 }, { it: 45, da: 28.4, a: 28.9 },
+    { it: 46, da: 29.0, a: 29.6 },
   ],
 };

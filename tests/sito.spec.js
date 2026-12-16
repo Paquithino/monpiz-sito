@@ -383,8 +383,10 @@ test.describe("Guida alle taglie", () => {
     await page.locator('[data-sizes-line="uomo"]').click(); // cambiando scheda ricalcola
     await expect(page.locator(".sizes__cell")).toHaveCount(7);
     await expect(match).toHaveAttribute("data-size", "42");  // cliente che porta il 42
+    await input.fill("27,5"); await go.click();
+    await expect(match).toHaveAttribute("data-size", "43");  // cliente che porta il 43
     await input.fill("25,3"); await go.click();
-    await expect(match).toHaveAttribute("data-size", "41");
+    await expect(match).toHaveAttribute("data-size", "40");
     await input.fill("24"); await go.click();                // sotto la 40
     await expect(out).toContainText("40");
     await input.fill("30"); await go.click();
