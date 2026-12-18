@@ -1,0 +1,164 @@
+{
+ "products": [
+  {
+   "id_product": "242885",
+   "name": "MON PIZ ANFIBIO STRINGATO CAVALLINO ANFIBIOCAVALLINOBN",
+   "manufacturer_name": "MON PIZ",
+   "link_rewrite": "mon-piz-anfibio-stringato-cavallino-anfibiocavallinobn",
+   "url": "{BASE}/it/p-242885-232177-mon-piz-anfibio-stringato-cavallino-anfibiocavallinobn.html#/27-taglia-38/3958-colore-bianco_nero",
+   "category_name": "Scarpe",
+   "main_variants": [
+    {
+     "name": "BIANCO/NERO"
+    }
+   ]
+  },
+  {
+   "id_product": "244633",
+   "name": "MON PIZ CORTINA DAKAR PEDULA FODERA VITELLO",
+   "manufacturer_name": "MON PIZ",
+   "link_rewrite": "mon-piz-cortina-dakar-pedula-fodera-vitello",
+   "url": "{BASE}/it/p-244633-284888-mon-piz-cortina-dakar-pedula-fodera-vitello.html#/33-taglia-41/672-colore-senape",
+   "category_name": "Scarpe",
+   "main_variants": [
+    {
+     "name": "SENAPE"
+    }
+   ]
+  },
+  {
+   "id_product": "244658",
+   "name": "MON PIZ FALCADE CAVALLINO PEDULA FODERA PELLE",
+   "manufacturer_name": "MON PIZ",
+   "link_rewrite": "mon-piz-falcade-cavallino-pedula-fodera-pelle",
+   "url": "{BASE}/it/p-244658-285040-mon-piz-falcade-cavallino-pedula-fodera-pelle.html#/64-taglia-36/3958-colore-bianco_nero",
+   "category_name": "Scarpe",
+   "main_variants": [
+    {
+     "name": "BIANCO/NERO"
+    },
+    {
+     "name": "MOKKA"
+    },
+    {
+     "name": "NUTELLA"
+    }
+   ]
+  },
+  {
+   "id_product": "245618",
+   "name": "MON PIZ ORTISEI CAVALLINO BOR DAKAR PEDULA FODERA PELLE",
+   "manufacturer_name": "MON PIZ",
+   "link_rewrite": "mon-piz-ortisei-cavallino-bor-dakar-pedula-fodera-pelle",
+   "url": "{BASE}/it/p-245618-295017-mon-piz-ortisei-cavallino-bor-dakar-pedula-fodera-pelle.html#/33-taglia-41/7426-colore-mokka",
+   "category_name": "Scarpe",
+   "main_variants": [
+    {
+     "name": "MOKKA"
+    }
+   ]
+  }
+ ],
+ "productAttributes": {
+  "244633": {
+   "1": {
+    "33": {
+     "attribute_name": "41",
+     "attribute_link": "{BASE}/it/p-244633-284888-mon-piz-cortina-dakar-pedula-fodera-vitello.html#/33-taglia-41/672-colore-senape",
+     "attribute_available": 1
+    },
+    "71": {
+     "attribute_name": "42",
+     "attribute_link": "{BASE}/it/p-244633-284889-mon-piz-cortina-dakar-pedula-fodera-vitello.html#/71-taglia-42/672-colore-senape",
+     "attribute_available": 1
+    },
+    "43": {
+     "attribute_name": "43",
+     "attribute_link": "{BASE}/it/p-244633-284890-mon-piz-cortina-dakar-pedula-fodera-vitello.html#/43-taglia-43/672-colore-senape",
+     "attribute_available": 0
+    },
+    "45": {
+     "attribute_name": "44",
+     "attribute_link": "{BASE}/it/p-244633-284891-mon-piz-cortina-dakar-pedula-fodera-vitello.html#/45-taglia-44/672-colore-senape",
+     "attribute_available": 1
+    }
+   }
+  },
+  "244658": {
+   "1": {
+    "64": {
+     "attribute_name": "36",
+     "attribute_link": "{BASE}/it/p-244658-285050-mon-piz-falcade-cavallino-pedula-fodera-pelle.html#/64-taglia-36/7427-colore-nutella",
+     "attribute_available": 3
+    },
+    "69": {
+     "attribute_name": "37",
+     "attribute_link": "{BASE}/it/p-244658-285041-mon-piz-falcade-cavallino-pedula-fodera-pelle.html#/69-taglia-37/3958-colore-bianco_nero",
+     "attribute_available": 4
+    },
+    "27": {
+     "attribute_name": "38",
+     "attribute_link": "{BASE}/it/p-244658-285052-mon-piz-falcade-cavallino-pedula-fodera-pelle.html#/27-taglia-38/7427-colore-nutella",
+     "attribute_available": 3
+    },
+    "29": {
+     "attribute_name": "39",
+     "attribute_link": "{BASE}/it/p-244658-285053-mon-piz-falcade-cavallino-pedula-fodera-pelle.html#/29-taglia-39/7427-colore-nutella",
+     "attribute_available": 4
+    },
+    "31": {
+     "attribute_name": "40",
+     "attribute_link": "{BASE}/it/p-244658-285054-mon-piz-falcade-cavallino-pedula-fodera-pelle.html#/31-taglia-40/7427-colore-nutella",
+     "attribute_available": 0
+    }
+   }
+  },
+  "242885": {
+   "1": {
+    "69": {
+     "attribute_name": "37",
+     "attribute_link": "{BASE}/it/p-242885-232176-mon-piz-anfibio-stringato-cavallino-anfibiocavallinobn.html#/69-taglia-37/3958-colore-bianco_nero",
+     "attribute_available": 0
+    },
+    "27": {
+     "attribute_name": "38",
+     "attribute_link": "{BASE}/it/p-242885-232177-mon-piz-anfibio-stringato-cavallino-anfibiocavallinobn.html#/27-taglia-38/3958-colore-bianco_nero",
+     "attribute_available": 0
+    },
+    "29": {
+     "attribute_name": "39",
+     "attribute_link": "{BASE}/it/p-242885-232178-mon-piz-anfibio-stringato-cavallino-anfibiocavallinobn.html#/29-taglia-39/3958-colore-bianco_nero",
+     "attribute_available": 1
+    }
+   }
+  },
+  "245618": {
+   "1": {
+    "33": {
+     "attribute_name": "41",
+     "attribute_link": "{BASE}/it/p-245618-295017-mon-piz-ortisei-cavallino-bor-dakar-pedula-fodera-pelle.html#/33-taglia-41/7426-colore-mokka",
+     "attribute_available": 1
+    },
+    "71": {
+     "attribute_name": "42",
+     "attribute_link": "{BASE}/it/p-245618-295018-mon-piz-ortisei-cavallino-bor-dakar-pedula-fodera-pelle.html#/71-taglia-42/7426-colore-mokka",
+     "attribute_available": 1
+    },
+    "43": {
+     "attribute_name": "43",
+     "attribute_link": "{BASE}/it/p-245618-295019-mon-piz-ortisei-cavallino-bor-dakar-pedula-fodera-pelle.html#/43-taglia-43/7426-colore-mokka",
+     "attribute_available": 1
+    },
+    "45": {
+     "attribute_name": "44",
+     "attribute_link": "{BASE}/it/p-245618-295020-mon-piz-ortisei-cavallino-bor-dakar-pedula-fodera-pelle.html#/45-taglia-44/7426-colore-mokka",
+     "attribute_available": 1
+    }
+   }
+  }
+ },
+ "pagination": {
+  "pages_count": 1,
+  "total_items": 4
+ }
+}

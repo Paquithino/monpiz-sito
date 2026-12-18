@@ -1,5 +1,6 @@
-# Pubblica il sito su GitHub Pages a ogni push sul ramo master.
-# 1) prova il sito con i test automatici  2) se passano, pubblica solo i file del sito.
+# Pubblica il sito su GitHub Pages a ogni push sul ramo master, e ogni notte.
+# 1) prova il sito con i test automatici  2) se passano, controlla la disponibilità MonPiz
+#    sugli shop Shopify dei rivenditori e pubblica solo i file del sito.
 # Si può anche avviare a mano da GitHub: Actions → "Pubblica il sito" → Run workflow
 # (con l'opzione per saltare i test in caso di emergenza).
 name: Pubblica il sito
@@ -7,6 +8,9 @@ name: Pubblica il sito
 on:
   push:
     branches: [master]
+  # ogni notte alle 4:23 (ora italiana d'inverno, 5:23 d'estate): aggiorna la disponibilità negli shop
+  schedule:
+    - cron: "23 3 * * *"
   workflow_dispatch:
     inputs:
       salta_test:
@@ -60,6 +64,17 @@ jobs:
           cp index.html cookie-policy.html 404.html robots.txt sitemap.xml favicon.ico _site/
           cp -r css js img video _site/
           cp -r donna uomo lookbook rivenditori shop-online guida-taglie _site/
+          mkdir -p _site/data && cp data/disponibilita.json _site/data/
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # se uno shop non risponde la pubblicazione va avanti: sul sito restano i link di ricerca
+      - name: Controlla la disponibilità negli shop Shopify
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          export ULTIMO_COMMIT="$(git log -1 --format=%cI)"
+          node scripts/disponibilita.mjs _site/data/disponibilita.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

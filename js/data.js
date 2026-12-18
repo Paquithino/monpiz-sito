@@ -428,7 +428,7 @@ export const SHOP_ONLINE = [
   {
     "id": "caneppele",
     "nome": "Caneppele",
-    "cerca": "https://www.caneppele.it/it/ricerca?controller=search&s=monpiz+{q}"
+    "cerca": "https://www.caneppele.it/it/brand/262-monpiz"
   },
   {
     "id": "livio",

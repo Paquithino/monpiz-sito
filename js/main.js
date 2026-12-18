@@ -370,8 +370,32 @@ let catShop = "";        // filtro shop ("" = tutti)
 const shopById = Object.fromEntries(SHOP_ONLINE.map((s) => [s.id, s]));
 
 /* link alla ricerca del modello nello shop, con i parametri che dicono al rivenditore che il cliente arriva da MonPiz */
+/* disponibilità letta ogni notte sugli shop Shopify (data/disponibilita.json); se manca, restano i link di ricerca */
+let DISP = null;
+const dispFor = (shopId, m) => { const s = DISP?.shop?.[shopId]; return s?.ok ? s.prodotti?.[m.slug] || null : null; };
+// shop da mostrare per un modello: quelli dell'elenco, meno quelli dove risulta esaurito, più quelli dove risulta disponibile
+function shopsFor(m) {
+  let ids = [...m.shop];
+  for (const id of Object.keys(DISP?.shop || {})) {
+    const d = dispFor(id, m);
+    if (!d || !shopById[id]) continue;
+    if (d.disponibile && !ids.includes(id)) ids.push(id);
+    if (!d.disponibile) ids = ids.filter((x) => x !== id);
+  }
+  return ids;
+}
+async function loadDisponibilita() {
+  try {
+    const r = await fetch("/data/disponibilita.json", { cache: "no-cache" });
+    if (!r.ok) return;
+    DISP = await r.json();
+    renderShopCatalog();
+  } catch {}
+}
+
 function shopLink(shop, model) {
-  const url = new URL(shop.cerca.replace("{q}", encodeURIComponent(model.cerca)));
+  const d = dispFor(shop.id, model);
+  const url = new URL(d?.url || shop.cerca.replace("{q}", encodeURIComponent(model.cerca)));
   url.searchParams.set("utm_source", "monpiz.it");
   url.searchParams.set("utm_medium", "referral");
   url.searchParams.set("utm_campaign", "shop_online");
@@ -390,23 +414,25 @@ function renderShopCatalog() {
   $$("[data-shopcat-line]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shopcatLine === catLine)));
   const list = CATALOGO_ONLINE
     .filter((m) => catLine === "tutti" || m.linea === catLine)
-    .filter((m) => !catShop || m.shop.includes(catShop))
-    .sort((a, b) => (b.shop.length > 0) - (a.shop.length > 0)); // prima i modelli che si comprano online
+    .filter((m) => !catShop || shopsFor(m).includes(catShop))
+    .sort((a, b) => (shopsFor(b).length > 0) - (shopsFor(a).length > 0)); // prima i modelli che si comprano online
   const lineName = (m) => t(m.linea === "donna" ? "sizes.women" : "sizes.men");
   const matName = (m) => m.materiale ? t(`mat.${m.materiale}`) : "";
   const colorsText = (m) => !m.colori.length ? "" : m.colori.length <= 3 ? m.colori.join(" · ") : t("shopcat.colors", { n: m.colori.length });
   grid.innerHTML = list.map((m) => {
     const full = `${m.modello}${m.materiale ? " " + matName(m) : ""} ${lineName(m)}`;
-    const buy = m.shop.length ? `
+    const shops = shopsFor(m);
+    const sizes = (sh) => { const d = dispFor(sh.id, m); return d?.disponibile && d.taglie.length ? d.taglie.join(" · ") : ""; };
+    const buy = shops.length ? `
       <p class="shopcat__label">${esc(t("shopcat.buy"))}</p>
-      <ul class="shopcat__buy">${m.shop.map((id) => shopById[id]).filter(Boolean).map((sh) => `
-        <li><a class="${sh.id === catShop ? "is-on" : ""}" href="${esc(shopLink(sh, m))}" target="_blank" rel="noopener"
+      <ul class="shopcat__buy">${shops.map((id) => shopById[id]).filter(Boolean).map((sh) => `
+        <li><a class="${sh.id === catShop ? "is-on" : ""}${dispFor(sh.id, m) ? " is-checked" : ""}" href="${esc(shopLink(sh, m))}" target="_blank" rel="noopener"
           data-shop="${esc(sh.nome)}" data-model="${esc(full)}"
-          aria-label="${esc(t("shopcat.go", { model: full, shop: sh.nome }))}">${esc(sh.nome)} <span aria-hidden="true">↗</span></a></li>`).join("")}
+          aria-label="${esc(t(dispFor(sh.id, m) ? "shopcat.goProduct" : "shopcat.go", { model: full, shop: sh.nome }) + (sizes(sh) ? ". " + t("shopcat.sizes", { list: sizes(sh) }) : ""))}">${esc(sh.nome)} <span aria-hidden="true">↗</span>${sizes(sh) ? `<small class="shopcat__sizes" aria-hidden="true">${esc(sizes(sh))}</small>` : ""}</a></li>`).join("")}
       </ul>` : `
       <p class="shopcat__store">${esc(t("shopcat.inStore"))} <a href="/rivenditori/">${esc(t("shopcat.findStore"))} <span aria-hidden="true">→</span></a></p>`;
     return `
-    <li class="coll-card shopcat__card${m.shop.length ? "" : " is-store"}" data-model="${m.slug}">
+    <li class="coll-card shopcat__card${shops.length ? "" : " is-store"}" data-model="${m.slug}">
       <span class="coll-card__media">
         <img class="coll-card__img" src="/img/catalogo/${m.slug}.webp" alt="${esc(t("model.photo", { name: full }))}" loading="lazy">
         <span class="coll-card__num">${esc(lineName(m))}</span>
@@ -415,11 +441,21 @@ function renderShopCatalog() {
         <span class="coll-card__name">${esc(m.modello)}${m.materiale ? ` <em class="shopcat__mat">${esc(matName(m))}</em>` : ""}</span>
         ${m.colori.length ? `<span class="shopcat__colors">${esc(colorsText(m))}</span>` : ""}
       </span>
-      <div class="shopcat__body">${buy}${m.shop.length ? `<button type="button" class="shopcat__more" data-goto="${m.slug}">${esc(t("shopcat.nShops", { n: m.shop.length }))} <span aria-hidden="true">→</span></button>` : ""}</div>
+      <div class="shopcat__body">${buy}${shops.length ? `<button type="button" class="shopcat__more" data-goto="${m.slug}">${esc(t("shopcat.nShops", { n: shops.length }))} <span aria-hidden="true">→</span></button>` : ""}</div>
     </li>`;
   }).join("");
   const count = $("[data-shopcat-count]");
   if (count) count.textContent = t("shopcat.count", { n: list.length });
+  const checked = $("[data-shopcat-checked]");
+  if (checked && DISP?.aggiornato) {
+    const ok = Object.keys(DISP.shop || {}).filter((id) => DISP.shop[id].ok && shopById[id]);
+    const nomi = ok.map((id) => shopById[id].nome);
+    // data della lettura più vecchia tra quelle usate (se di notte uno shop non risponde si usano i dati del giorno prima)
+    const piuVecchia = ok.map((id) => DISP.shop[id].letto || DISP.aggiornato).sort()[0] || DISP.aggiornato;
+    const when = new Date(piuVecchia).toLocaleDateString(getLang() === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "long" });
+    checked.textContent = nomi.length ? t("shopcat.checked", { shops: nomi.join(", "), date: when }) : "";
+    checked.hidden = !nomi.length;
+  }
 }
 
 /* ---------- vista a griglia da telefono (collezioni e shop online) ---------- */
@@ -447,6 +483,7 @@ function initShopCatalog() {
   if (!$("[data-shopcat-grid]")) return;
   $$("[data-shopcat-line]").forEach((b) => b.addEventListener("click", () => { catLine = b.dataset.shopcatLine; renderShopCatalog(); }));
   $("[data-shopcat-shop]")?.addEventListener("change", (e) => { catShop = e.target.value; renderShopCatalog(); });
+  loadDisponibilita();
 }
 
 /* ---------- comparsa dolce delle sezioni ---------- */
