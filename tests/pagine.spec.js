@@ -54,7 +54,7 @@ test.describe("Pagine interne", () => {
 });
 
 test.describe("Pagine Donna e Uomo", () => {
-  for (const [path, linea, n] of [["/donna/", "donna", 13], ["/uomo/", "uomo", 12]]) {
+  for (const [path, linea, n] of [["/donna/", "donna", 15], ["/uomo/", "uomo", 12]]) {
     test(`${path} mostra tutte le varianti dei 7 modelli, ognuna con foto, descrizione e link al lookbook`, async ({ page }) => {
       await openPage(page, path);
       const models = page.locator(".coll-card");
@@ -78,7 +78,7 @@ test.describe("Pagine Donna e Uomo", () => {
     await openPage(page, "/donna/", { lang: "en" });
     await expect(page.locator("h1")).toHaveText("Women's collection");
     await expect(page.locator("#donna-cortina .coll-card__link")).toHaveAttribute("href", "https://lookbook.monpiz.it/en.html#women-cortina");
-    await expect(page.locator(".coll-bar__count")).toContainText("7 models · 13 variants");
+    await expect(page.locator(".coll-bar__count")).toContainText("7 models · 15 variants");
     await expect(page).toHaveTitle(/women's collection/i);
   });
 });
@@ -164,17 +164,17 @@ test.describe("Shop online: catalogo modelli → shop dei rivenditori", () => {
   test("filtri Donna/Uomo e per shop, link con UTM", async ({ page }) => {
     await openPage(page, "/shop-online/");
     const cards = page.locator(".shopcat__card");
-    await expect(cards).toHaveCount(25);
+    await expect(cards).toHaveCount(27);
     // una scheda per materiale: Cortina in pelle martellata, Dakar e suede
     await expect(page.locator('.shopcat__card[data-model^="donna-cortina-"]')).toHaveCount(3);
     await expect(page.locator(".shopcat__mat").first()).toBeVisible();
     await page.locator('[data-shopcat-line="donna"]').click();
-    await expect(cards).toHaveCount(13);
-    await expect(page.locator("[data-shopcat-count]")).toContainText("13");
+    await expect(cards).toHaveCount(15);
+    await expect(page.locator("[data-shopcat-count]")).toContainText("15");
     await page.locator('[data-shopcat-line="tutti"]').click();
     await page.locator("[data-shopcat-shop]").selectOption("stimm");
-    await expect(cards).toHaveCount(13);
-    await expect(page.locator(".shopcat__buy a.is-on")).toHaveCount(13);
+    await expect(cards).toHaveCount(15);
+    await expect(page.locator(".shopcat__buy a.is-on")).toHaveCount(15);
     const href = await page.locator(".shopcat__buy a").first().getAttribute("href");
     expect(href).toContain("monpiz");
     expect(href).toContain("utm_source=monpiz.it");
@@ -191,8 +191,8 @@ test.describe("Shop online: catalogo modelli → shop dei rivenditori", () => {
 test.describe("Collezioni: una scheda per materiale e vista a griglia da telefono", () => {
   test("Donna e Uomo mostrano tutte le varianti", async ({ page }) => {
     await openPage(page, "/donna/");
-    await expect(page.locator(".coll-card")).toHaveCount(13);
-    await expect(page.locator('.coll-card[data-variant^="donna-falcade-"]')).toHaveCount(5);
+    await expect(page.locator(".coll-card")).toHaveCount(15);
+    await expect(page.locator('.coll-card[data-variant^="donna-falcade-"]')).toHaveCount(7);
     await expect(page.locator("#donna-cortina .shopcat__mat")).toHaveText("Pelle martellata");
     await openPage(page, "/uomo/");
     await expect(page.locator(".coll-card")).toHaveCount(12);

@@ -772,6 +772,7 @@ body.has-cookie .wa { opacity: 0; pointer-events: none; }
   .coll-bar { padding-inline: var(--side); }
   .coll-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .coll-card__info { padding: 1.25rem 1.5rem 0.4rem; }
+  .coll-card__colors, .coll-card__shop { margin-left: 1.5rem; margin-right: 1.5rem; }
   .shopcat__body { padding: 0.4rem 1.5rem 2.25rem; }
   .coll-card__desc { margin: 0 1.5rem 2.5rem; }
   .where__inner { max-width: none; padding-inline: var(--side); }

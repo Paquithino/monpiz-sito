@@ -590,7 +590,24 @@ export const CATALOGO_ONLINE = [
     "materiale": "Cavallino",
     "linea": "donna",
     "colori": [
-      "Bianco Nera",
+      "Bianco Nera"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-falcade-cavallino-bianco-testa-di-moro",
+    "modello": "Falcade",
+    "materiale": "Cavallino",
+    "linea": "donna",
+    "colori": [
       "Bianco Testa di moro"
     ],
     "cerca": "falcade",
@@ -609,7 +626,24 @@ export const CATALOGO_ONLINE = [
     "materiale": "Cavallino",
     "linea": "donna",
     "colori": [
-      "Moka",
+      "Moka"
+    ],
+    "cerca": "falcade",
+    "shop": [
+      "stimm",
+      "mengotti",
+      "lagazoi",
+      "livio",
+      "rabanser",
+      "lorenzetti"
+    ]
+  },
+  {
+    "slug": "donna-falcade-cavallino-nutella",
+    "modello": "Falcade",
+    "materiale": "Cavallino",
+    "linea": "donna",
+    "colori": [
       "Nutella"
     ],
     "cerca": "falcade",
