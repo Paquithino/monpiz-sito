@@ -84,9 +84,9 @@ test.describe("Pagine Donna e Uomo", () => {
 });
 
 test.describe("Pagina Rivenditori", () => {
-  test("mostra mappa e 32 negozi", async ({ page }) => {
+  test("mostra mappa e 33 negozi", async ({ page }) => {
     await openPage(page, "/rivenditori/");
-    await expect(page.locator(".store")).toHaveCount(32);
+    await expect(page.locator(".store")).toHaveCount(33);
     await expect(page.locator("[data-map] svg")).toBeVisible();
   });
 
