@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 import { openPage, openHome, collectErrors, isMobile, PAGINE, WHATSAPP } from "./helpers.js";
 
 test("Shop online: Rabanser cerca la Heritage nella pagina Falcade (la ricerca \"heritage\" è vuota)", async ({ page }) => {
-  await page.goto("/shop-online/");
+  await page.goto("/shop-online/", { waitUntil: "domcontentloaded" });
   const a = page.locator('.shopcat__card[data-model="uomo-falcade-heritage-ossido"] .shopcat__buy a[data-shop="Rabanser"]');
   await expect(a).toHaveAttribute("href", /rabanser\.com\/it\/-ricerca-monpiz-falcade\//);
 });

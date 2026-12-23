@@ -5,6 +5,10 @@ export const EMAIL = "mailto:monpiz@monpiz.it";
 export const PHONE = "tel:+393760669500";
 export const INSTAGRAM = "https://www.instagram.com/monpiz_official/";
 
+// Le pagine si aprono aspettando solo l'HTML ("domcontentloaded"), non tutte le foto e i caratteri:
+// sul Mac il Lookbook e la mappa dei rivenditori caricano molte immagini e l'evento "load" poteva
+// superare i 30 secondi. Subito dopo ogni test aspetta comunque che il JS del sito abbia finito.
+
 /** Apre la Home come un visitatore che ha già scelto sui cookie (così il banner non copre la pagina). */
 export async function openHome(page, { lang = "it", consent = true, path = HOME } = {}) {
   await page.addInitScript(({ lang, consent }) => {
@@ -15,7 +19,7 @@ export async function openHome(page, { lang = "it", consent = true, path = HOME 
       if (lang && !localStorage.getItem("monpiz-lang")) localStorage.setItem("monpiz-lang", lang);
     } catch {}
   }, { lang, consent });
-  await page.goto(path);
+  await page.goto(path, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelectorAll(".store").length > 0); // il JS ha disegnato i rivenditori
 }
 
@@ -29,7 +33,7 @@ export async function openPage(page, path, { lang = "it", consent = true } = {})
       if (lang && !localStorage.getItem("monpiz-lang")) localStorage.setItem("monpiz-lang", lang);
     } catch {}
   }, { lang, consent });
-  await page.goto(path);
+  await page.goto(path, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.documentElement.dataset.consent); // il JS ha finito di preparare la pagina
 }
 

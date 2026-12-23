@@ -67,7 +67,7 @@ test.describe("Disponibilità: pagina Shop online", () => {
       localStorage.setItem("monpiz-consent", JSON.stringify({ version: 3, date: Date.now(), choices: { statistiche: false, marketing: false } }));
       localStorage.setItem("monpiz-lang", "it");
     });
-    await page.goto("/shop-online/");
+    await page.goto("/shop-online/", { waitUntil: "domcontentloaded" });
     const card = (slug) => page.locator(`.shopcat__card[data-model="${slug}"]`);
     const lag = card("donna-cortina-pelle-martellata-bianco").locator('.shopcat__buy a[data-shop="Botëghes Lagazoi"]');
     await expect(lag).toHaveAttribute("href", /\/products\/monpiz-cortina-pelle-martellata-women\?utm_source=monpiz\.it/);

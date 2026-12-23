@@ -10,7 +10,7 @@ async function apri(page, path, choices) {
       localStorage.setItem("monpiz-lang", "it");
     } catch {}
   }, choices);
-  await page.goto(path);
+  await page.goto(path, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.documentElement.dataset.consent);
   await page.evaluate(() => {
     window.__ga = []; window.__fb = [];

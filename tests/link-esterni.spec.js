@@ -16,7 +16,7 @@ test("tutti i link esterni rispondono", async ({ page, request }, testInfo) => {
     [...document.querySelectorAll('a[href^="https://"]')].map((a) => a.getAttribute("href").split("#")[0]));
   await openHome(page);
   const home = await grab();
-  await page.goto("/shop-online/");          // anche i link del catalogo "Shop online" (ricerca dei modelli negli shop)
+  await page.goto("/shop-online/", { waitUntil: "domcontentloaded" });          // anche i link del catalogo "Shop online" (ricerca dei modelli negli shop)
   await page.locator(".shopcat__buy a").first().waitFor();
   const urls = [...new Set([...home, ...(await grab())])];
   const failures = [];
