@@ -42,7 +42,7 @@ jobs:
       - run: npx playwright test
         env:
           CI: "1"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: rapporto-test
@@ -57,7 +57,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Prepara solo i file del sito
         run: |
           mkdir _site
@@ -76,7 +76,9 @@ jobs:
           export ULTIMO_COMMIT="$(git log -1 --format=%cI)"
           node scripts/disponibilita.mjs _site/data/disponibilita.json
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # v5: la v3 usava una versione vecchia del caricamento (Node 20, tolto dai server GitHub a settembre 2026)
+      # e il deploy a volte non trovava il pacchetto ("No artifacts named github-pages")
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deploy
