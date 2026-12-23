@@ -176,10 +176,16 @@ export function leggiPaginaRabanser(html, url) {
     const i = html.indexOf(`id="colorAddCartMiusure${id}"`);
     const blocco = html.slice(i, html.indexOf("end colorAddCartMiusure", i));
     const misure = [...blocco.matchAll(/class="div_prodotto_taglie[^"]*"[^>]*>\s*(\d{2}(?:[.,]5)?)\s*</g)].map((m) => m[1]);
+    // link: la pagina del modello (Rabanser non ha un indirizzo per colore)
     const variants = misure.length
-      ? misure.map((t, n) => ({ id: `${id}-${n}`, title: t, option1: t, available: true }))
-      : [{ id: `${id}-0`, title: "", option1: null, available: false }]; // colore senza misure: esaurito
-    prodotti.push({ title: decodifica(titolo), handle: `rabanser-${id}`, vendor: "Monpiz", url,
+      ? misure.map((t, n) => ({ id: `${id}-${n}`, title: t, option1: t, available: true, url }))
+      : [{ id: `${id}-0`, title: "", option1: null, available: false, url }]; // colore senza misure: esaurito
+    // materiale della tomaia scritto nella scheda: utile solo quando dice camoscio o cavallino
+    // (per la pelle Rabanser scrive "Pelle" anche per crosta e Dakar, quindi non aiuta)
+    const iFoto = html.indexOf(`id="main-image${id}"`);
+    const tomaia = iFoto >= 0 && iFoto < i ? html.slice(iFoto, i).match(/<b>Tomaia<\/b><br>\s*([^<]+)/)?.[1]?.trim() : "";
+    const extra = /camoscio|cavallino/i.test(tomaia || "") ? ` ${tomaia.toLowerCase()}` : "";
+    prodotti.push({ title: decodifica(titolo) + extra, handle: `rabanser-${id}`, vendor: "Monpiz", url,
       options: [{ name: "Taglia", values: misure }], variants });
   }
   return prodotti;

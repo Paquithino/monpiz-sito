@@ -395,7 +395,8 @@ async function loadDisponibilita() {
 
 function shopLink(shop, model) {
   const d = dispFor(shop.id, model);
-  const url = new URL(d?.url || shop.cerca.replace("{q}", encodeURIComponent(model.cerca)));
+  const q = shop.alias?.[model.cerca] ?? model.cerca; // es. Rabanser: la Heritage si trova cercando "falcade"
+  const url = new URL(d?.url || shop.cerca.replace("{q}", encodeURIComponent(q)));
   url.searchParams.set("utm_source", "monpiz.it");
   url.searchParams.set("utm_medium", "referral");
   url.searchParams.set("utm_campaign", "shop_online");

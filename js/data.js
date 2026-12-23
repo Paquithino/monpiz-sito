@@ -438,7 +438,8 @@ export const SHOP_ONLINE = [
   {
     "id": "rabanser",
     "nome": "Rabanser",
-    "cerca": "https://www.rabanser.com/it/-ricerca-monpiz-{q}/"
+    "cerca": "https://www.rabanser.com/it/-ricerca-monpiz-{q}/",
+    "alias": { "heritage": "falcade" }
   },
   {
     "id": "lorenzetti",

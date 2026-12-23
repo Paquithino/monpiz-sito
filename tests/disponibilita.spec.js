@@ -111,3 +111,19 @@ test.describe("Disponibilità: nomi come li scrivono Stimm e Mengotti", () => {
     expect(prodotti["donna-falcade-cavallino-moka"]).toMatchObject({ disponibile: true, taglie: ["38"] });
   });
 });
+
+test.describe("Disponibilità: Rabanser (pagina unica donna+uomo)", () => {
+  test("Falcade camoscio 36–47: le misure si dividono tra donna e uomo, link senza parametri", ({}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "una volta basta");
+    const U = "https://www.rabanser.com/it/monpiz/falcade/";
+    const colore = (c, misure, k) => ({ title: `Monpiz Falcade ${c} camoscio`, handle: `r${k}`, vendor: "Monpiz", url: U,
+      options: [{ name: "Taglia", values: misure }], variants: misure.map((t, n) => ({ id: `${k}-${n}`, title: t, option1: t, available: true, url: U })) });
+    const { prodotti, nonAbbinati } = abbina([
+      colore("corvino marrone", ["38", "41", "42", "47"], 1), // colore fuori catalogo, ma "camoscio" = suede
+      colore("aneto verde", ["43", "44"], 2),                 // "verde" esiste anche in Dakar: decide il camoscio
+    ], CATALOGO_ONLINE, "https://www.rabanser.com");
+    expect(prodotti["donna-falcade-suede-saraceno"]).toEqual({ url: U, disponibile: true, taglie: ["38", "41"] });
+    expect(prodotti["uomo-falcade-suede-rhum"]).toEqual({ url: U, disponibile: true, taglie: ["41", "42", "43", "44", "47"] });
+    expect(nonAbbinati).toHaveLength(0);
+  });
+});

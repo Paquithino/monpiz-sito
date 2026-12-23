@@ -47,6 +47,10 @@ function optionIndex(p, re, valueTest) {
 }
 const optVal = (v, i) => (i >= 0 ? v[`option${i + 1}`] : undefined);
 
+const misuraNum = (t) => { const n = parseFloat(String(t ?? "").replace(",", ".").replace(/^eu ?/i, "")); return n > 30 && n < 50 ? n : null; };
+// produzione MonPiz: donna 36–41, uomo 40–46 (40 e 41 esistono in entrambe)
+const lineeDellaMisura = (n) => n == null ? ["donna", "uomo"] : [...(n <= 41 ? ["donna"] : []), ...(n >= 40 ? ["uomo"] : [])];
+
 // donna/uomo dalle misure quando il nome non lo dice: donna 35–41, uomo 40–47
 export function lineaDaMisure(misure) {
   const n = misure.map((t) => parseFloat(String(t ?? "").replace(",", ".").replace(/^eu ?/i, ""))).filter((x) => x > 30 && x < 50);
@@ -116,20 +120,32 @@ export function abbina(products, catalogo, base, manuali = {}) {
         if (!schede.length) { skip("materiale non indicato e non deducibile dai colori"); continue; }
       }
       if (!schede.length) { skip(`nessuna scheda del catalogo per questo modello${linea ? ` (${linea})` : ""}${mat ? ` in ${mat}` : ""}`); continue; }
-      if (new Set(schede.map((m) => m.linea)).size > 1) { skip("non si capisce se è donna o uomo"); continue; }
+      // stessa pagina per donna e uomo (es. Rabanser, misure 36–47): ogni misura va alla linea che la produce
+      if (new Set(schede.map((m) => m.linea)).size > 1 && !variants.some((v) => misuraNum(optVal(v, iSize)) != null)) {
+        skip("non si capisce se è donna o uomo"); continue;
+      }
     }
 
-    // più schede rimaste = una scheda per colore: ogni variante va alla scheda del suo colore
+    // più schede rimaste = una scheda per colore (e/o per linea): ogni variante va alla sua
     const schedaDi = (v) => {
-      if (schede.length === 1) return schede[0];
+      const lineeOk = lineeDellaMisura(misuraNum(optVal(v, iSize)));
+      const tutte = schede;
+      const schede_ = new Set(tutte.map((m) => m.linea)).size > 1 ? tutte.filter((m) => lineeOk.includes(m.linea)) : tutte;
+      return schede_.length ? scegli(v, schede_) : [];
+    };
+    const scegli = (v, schede) => {
+      if (schede.length === 1) return schede;
+      if (new Set(schede.map((m) => m.linea)).size > 1) {
+        // una misura in comune (40, 41): vale per entrambe le linee
+        return [...new Set(schede.map((m) => m.linea))].flatMap((l) => scegli(v, schede.filter((m) => m.linea === l)));
+      }
       const hit = (fonte) => fonte && schede.filter((m) => m.colori.length === 1 && haColore(fonte, m.colori[0]))
         .sort((a, b) => b.colori[0].length - a.colori[0].length)[0];
-      return hit(iColor >= 0 ? optVal(v, iColor) : null) || hit(text) || null;
+      const h = hit(iColor >= 0 ? optVal(v, iColor) : null) || hit(text);
+      return h ? [h] : [];
     };
     let usato = false;
-    for (const v of variants) {
-      const m = schedaDi(v);
-      if (!m) continue;
+    for (const v of variants) for (const m of schedaDi(v)) {
       usato = true;
       const r = out[m.slug] ??= { url: null, disponibile: false, taglie: new Set(), _peso: -1 };
       const vUrl = v.url || (schede.length > 1 ? `${url}?variant=${v.id}` : url);
